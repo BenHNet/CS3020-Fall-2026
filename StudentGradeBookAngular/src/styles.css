@@ -1,1 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Browsers put an 8px margin around the page by default, which would leave a gap around the nav bar. */
+body {
+  margin: 0;
+}

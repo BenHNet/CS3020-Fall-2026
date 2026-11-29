@@ -14,6 +14,14 @@ builder.Services.AddSingleton<ICourseManager, CourseManager>(provider => new Cou
 builder.Services.AddSingleton<IStudentManager, StudentManager>();
 builder.Services.AddSingleton<IStudentCourseInstanceManager, StudentCourseInstanceManager>();
 
+// CORS: the Angular dev server (port 62423) is a different origin than this API (port 5002),
+// so the browser refuses to let the Angular page read our responses unless we allow that origin.
+const string angularDevServerCorsPolicy = "AngularDevServer";
+builder.Services.AddCors(options => options.AddPolicy(angularDevServerCorsPolicy, policy => policy
+    .WithOrigins("http://127.0.0.1:62423", "http://localhost:62423")
+    .AllowAnyHeader()
+    .AllowAnyMethod()));
+
 // NSwag: OpenAPI document + swagger UI
 builder.Services.AddOpenApiDocument(config =>
 {
@@ -46,6 +54,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Must run before the controllers so the CORS headers are added to their responses.
+app.UseCors(angularDevServerCorsPolicy);
 
 app.UseAuthorization();
 

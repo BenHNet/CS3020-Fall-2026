@@ -1,0 +1,211 @@
+<!-- Layout: course list on the left, the selected course's People page on the right. -->
+
+@if (pageLoadState === 'loading') {
+  <p class="status-message" role="status">Loading courses…</p>
+}
+
+@if (pageLoadState === 'error') {
+  <div class="status-message status-message--error" role="alert">
+    <h2>Couldn't reach the gradebook API</h2>
+    <p>Start the StudentGradebookAPI project (http://localhost:5002), then try again.</p>
+    <button type="button" class="button" (click)="loadPageData()">Try again</button>
+  </div>
+}
+
+@if (pageLoadState === 'ready') {
+  <div class="roster-layout">
+
+    <nav class="course-nav" aria-label="Courses">
+      @for (courseTermGroup of courseTermGroups; track courseTermGroup.termLabel) {
+        <p class="course-nav__term">{{ courseTermGroup.termLabel }}</p>
+        <ul class="course-nav__list">
+          @for (courseEntry of courseTermGroup.entries; track courseEntry.courseInstance.courseInstanceID) {
+            <li>
+              <button type="button"
+                      class="course-nav__item"
+                      [class.course-nav__item--active]="courseEntry === selectedCourseEntry"
+                      [attr.aria-current]="courseEntry === selectedCourseEntry ? 'page' : null"
+                      (click)="selectCourse(courseEntry)">
+                {{ courseEntry.courseTitle }}
+              </button>
+            </li>
+          }
+        </ul>
+      } @empty {
+        <p class="course-nav__empty">No course instances yet.</p>
+      }
+    </nav>
+
+    <main class="people-page">
+      @if (selectedCourseEntry === null) {
+        <div class="status-message">
+          <h2>No course instances yet</h2>
+          <p>Create one through Swagger, or run <code>node seed-roster-data.mjs</code>, then reload.</p>
+        </div>
+      } @else {
+        <header class="people-page__header">
+          <p class="breadcrumb">
+            <span class="breadcrumb__course">{{ selectedCourseEntry.courseTitle }}</span>
+            <span class="breadcrumb__separator" aria-hidden="true">›</span>
+            <span>People</span>
+          </p>
+          <h2 class="people-page__title">People</h2>
+          <p class="people-page__subtitle">{{ selectedCourseEntry.termLabel }}</p>
+        </header>
+
+        @if (rosterLoadState === 'loading') {
+          <p class="status-message" role="status">Loading roster…</p>
+        }
+
+        @if (rosterLoadState === 'error') {
+          <div class="status-message status-message--error" role="alert">
+            <p>Couldn't load this roster.</p>
+            <button type="button" class="button" (click)="retryRoster()">Try again</button>
+          </div>
+        }
+
+        @if (rosterLoadState === 'ready') {
+          <dl class="roster-summary">
+            <div class="roster-summary__item">
+              <dt>Students</dt>
+              <dd>{{ rosterRows.length }}</dd>
+            </div>
+            <div class="roster-summary__item">
+              <dt>Graded</dt>
+              <dd>{{ gradedStudentCount }}</dd>
+            </div>
+            <div class="roster-summary__item">
+              <dt>Class average</dt>
+              <dd>
+                @if (classAverageGrade !== null) {
+                  {{ classAverageGrade | number: '1.0-1' }}%
+                } @else {
+                  –
+                }
+              </dd>
+            </div>
+          </dl>
+
+          @if (rosterRows.length === 0) {
+            <p class="status-message">No students are enrolled in this course yet.</p>
+          } @else {
+            <!-- No FormsModule/ngModel here: reading the value from the event keeps app.module.ts untouched. -->
+            <div class="roster-filters">
+              <input #searchInput
+                     type="search"
+                     class="roster-filters__search"
+                     placeholder="Search people"
+                     aria-label="Search people"
+                     [value]="searchText"
+                     (input)="onSearchTextChanged(searchInput.value)">
+              <select #gradeFilterSelect
+                      class="roster-filters__select"
+                      aria-label="Filter by grade status"
+                      [value]="gradeFilter"
+                      (change)="onGradeFilterChanged(gradeFilterSelect.value)">
+                <option value="all">All students ({{ rosterRows.length }})</option>
+                <option value="graded">Graded ({{ gradedStudentCount }})</option>
+                <option value="ungraded">Not graded ({{ rosterRows.length - gradedStudentCount }})</option>
+              </select>
+            </div>
+
+            <div class="roster-table-scroller">
+              <table class="roster-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="roster-table__avatar-column"><span class="visually-hidden">Avatar</span></th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Student ID</th>
+                    <th scope="col">Section</th>
+                    <th scope="col">Role</th>
+                    <th scope="col" class="roster-table__grade-column">Grade</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (rosterRow of visibleRosterRows; track rosterRow.enrollment.studentCourseInstanceID) {
+                    <tr [class.roster-table__row--selected]="rosterRow === selectedRosterRow">
+                      <td class="roster-table__avatar-column">
+                        <span class="avatar" aria-hidden="true">{{ rosterRow.initials }}</span>
+                      </td>
+                      <td>
+                        <button type="button" class="link-button" (click)="openStudentDetails(rosterRow)">
+                          {{ rosterRow.displayName }}
+                        </button>
+                      </td>
+                      <td class="roster-table__id" [title]="rosterRow.enrollment.studentID">
+                        {{ shortenId(rosterRow.enrollment.studentID) }}
+                      </td>
+                      <td>{{ selectedCourseEntry.termLabel }}</td>
+                      <td>Student</td>
+                      <td class="roster-table__grade-column">
+                        @if (rosterRow.hasGrade) {
+                          {{ rosterRow.enrollment.grade | number: '1.0-2' }}%
+                        } @else {
+                          <span class="muted" title="Not graded yet">–</span>
+                        }
+                      </td>
+                    </tr>
+                  } @empty {
+                    <tr>
+                      <td colspan="6" class="roster-table__no-matches">No students match your search.</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        }
+      }
+    </main>
+
+    @if (selectedRosterRow !== null) {
+      <aside class="student-panel" aria-label="Student details">
+        <button type="button" class="student-panel__close" aria-label="Close student details"
+                (click)="closeStudentDetails()">×</button>
+
+        <span class="avatar avatar--large" aria-hidden="true">{{ selectedRosterRow.initials }}</span>
+        <h2 class="student-panel__name">{{ selectedRosterRow.displayName }}</h2>
+        <p class="muted">{{ selectedCourseEntry?.courseTitle }} · {{ selectedCourseEntry?.termLabel }}</p>
+
+        <p class="student-panel__grade">
+          @if (selectedRosterRow.hasGrade) {
+            {{ selectedRosterRow.enrollment.grade | number: '1.0-2' }}%
+          } @else {
+            –
+          }
+        </p>
+        <p class="student-panel__grade-label">Grade in this course</p>
+
+        <h3 class="student-panel__heading">All enrollments</h3>
+
+        @if (studentEnrollmentsLoadState === 'loading') {
+          <p class="muted" role="status">Loading enrollments…</p>
+        }
+        @if (studentEnrollmentsLoadState === 'error') {
+          <p class="muted" role="alert">Couldn't load this student's enrollments.</p>
+        }
+        @if (studentEnrollmentsLoadState === 'ready') {
+          <ul class="student-panel__enrollments">
+            @for (enrollmentSummary of studentEnrollmentSummaries;
+                  track enrollmentSummary.enrollment.studentCourseInstanceID) {
+              <li [class.student-panel__enrollment--current]="enrollmentSummary.isSelectedCourse">
+                <span class="student-panel__enrollment-course">
+                  {{ enrollmentSummary.courseTitle }}
+                  <span class="muted">{{ enrollmentSummary.termLabel }}</span>
+                </span>
+                <span class="student-panel__enrollment-grade">
+                  @if (enrollmentSummary.hasGrade) {
+                    {{ enrollmentSummary.enrollment.grade | number: '1.0-2' }}%
+                  } @else {
+                    –
+                  }
+                </span>
+              </li>
+            }
+          </ul>
+        }
+      </aside>
+    }
+
+  </div>
+}

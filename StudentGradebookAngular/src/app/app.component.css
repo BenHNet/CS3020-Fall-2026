@@ -1,0 +1,33 @@
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  background: #394b58;
+  color: #ffffff;
+  font-family: Lato, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.app-nav__title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.app-nav__link {
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  color: #ffffff;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.app-nav__link:hover {
+  text-decoration: underline;
+}
+
+.app-nav__link--active {
+  border-bottom-color: #ffffff;
+}

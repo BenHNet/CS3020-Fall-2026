@@ -1,0 +1,32 @@
+[
+  {
+    "StudentId": "671ad9a0-14f4-4de8-9554-cdbe74e7eaba",
+    "FirstName": "Ada",
+    "LastName": "Lovelace"
+  },
+  {
+    "StudentId": "eeaff48e-5b76-48cd-a7e3-664da24d27b7",
+    "FirstName": "Alan",
+    "LastName": "Turing"
+  },
+  {
+    "StudentId": "7a43598a-a5e5-4952-8696-10e52bd05118",
+    "FirstName": "Grace",
+    "LastName": "Hopper"
+  },
+  {
+    "StudentId": "5ff98097-a045-4a87-824a-35fe80ae11d9",
+    "FirstName": "Katherine",
+    "LastName": "Johnson"
+  },
+  {
+    "StudentId": "352af149-087b-49d2-912c-d5b9237d00db",
+    "FirstName": "Linus",
+    "LastName": "Torvalds"
+  },
+  {
+    "StudentId": "c0c67a63-bfbd-4acf-9320-0cd74c060a8f",
+    "FirstName": "Margaret",
+    "LastName": "Hamilton"
+  }
+]
