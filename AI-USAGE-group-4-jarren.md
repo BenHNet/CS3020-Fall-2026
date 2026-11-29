@@ -26,6 +26,9 @@ A **class roster** screen at `/roster-jarren`, laid out like the People page of 
 It uses both enrollment endpoints: `GET /StudentCourseInstance/course/{id}` for the roster and
 `GET /StudentCourseInstance/student/{id}` for the side panel.
 
+## Total cost?
+# $5.34
+
 ## Ground rules set before the session
 
 Jarren keeps a notes file (`CLAUDE.md`, local only, not committed) that the AI reads at the start of every
