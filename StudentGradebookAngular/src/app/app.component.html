@@ -1,7 +1,7 @@
 <main class="container">
   <h1>Students</h1>
 
-  @if (loading) {
+  @if (isLoading) {
     <p role="status">Loading students...</p>
   }
 
@@ -9,7 +9,7 @@
     <p role="alert">{{ errorMessage }}</p>
   }
 
-  @if (!loading && !errorMessage) {
+  @if (!isLoading && !errorMessage) {
     @if (students.length === 0) {
       <p>No students found.</p>
     } @else {

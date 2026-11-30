@@ -3,5 +3,15 @@
     "StudentId": "8539a82d-b38a-4652-ac6c-4e03dfcc2b32",
     "FirstName": "Bryce",
     "LastName": "Holland"
+  },
+  {
+    "StudentId": "267e67ef-3e1a-477c-a687-106e3bd0c632",
+    "FirstName": "Hank",
+    "LastName": "Hill"
+  },
+  {
+    "StudentId": "6dacfa69-65c7-45cd-b566-6ae255a271f5",
+    "FirstName": "Peggy",
+    "LastName": "Hill"
   }
 ]

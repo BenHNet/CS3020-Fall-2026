@@ -4,27 +4,30 @@ import { StudentService } from './services/student.service';
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.component.html',
+  templateUrl: './app.component.html', // Point to .html file for organization of data
   standalone: false,
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css' // .css file for stylizing
 })
 export class AppComponent implements OnInit {
   title = 'StudentGradebookAngular';
   students: Student[] = [];
-  loading = true;
+  isLoading = true;
   errorMessage = '';
 
-  constructor(private readonly studentService: StudentService) {}
+  constructor(private studentService: StudentService) {}
 
+  // Load students on page start
   ngOnInit(): void {
     this.studentService.getStudents().subscribe({
+
+      // Load students into students list
       next: (students) => {
         this.students = students;
-        this.loading = false;
+        this.isLoading = false;
       },
       error: () => {
-        this.errorMessage = 'Could not load students. Check that the API is running.';
-        this.loading = false;
+        this.errorMessage = 'Verify that the API is running.';
+        this.isLoading = false;
       }
     });
   }
