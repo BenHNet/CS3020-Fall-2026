@@ -8,6 +8,6 @@ namespace StudentGradebookLibrary.Models
         Guid StudentCourseInstanceID { get; set; }
         Guid StudentID { get; set; }
         Guid CourseInstanceID { get; set; }
-        float Grade { get; set; }
+        float? Grade { get; set; }
     }
 }

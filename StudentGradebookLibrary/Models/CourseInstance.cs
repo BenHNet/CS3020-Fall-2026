@@ -9,6 +9,10 @@ namespace StudentGradebookLibrary.Models
         public Semester CourseTerm { get; set; }
         public int CourseYear { get; set; }
 
+        public CourseInstance()
+        {
+        }
+
         public CourseInstance(Guid courseInstanceID, Guid courseID, Semester semester, int year)
         {
             this.CourseInstanceID = courseInstanceID;

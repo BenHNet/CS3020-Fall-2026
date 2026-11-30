@@ -1,0 +1,65 @@
+<section class="page-heading" aria-labelledby="page-title">
+  <div><p class="eyebrow">GRADE MANAGEMENT</p><h1 id="page-title">Gradebook</h1><p class="page-description">Review and update recorded student grades.</p></div>
+</section>
+
+<p-card styleClass="panel-card data-panel">
+  <div class="table-toolbar">
+    <div><h2>Enrollment records</h2><p>{{ selectedCourseTitle() ? 'Showing ' + courseRecords().length + ' enrollment records for ' + selectedCourseTitle() + '.' : 'Students enrolled in each course offering and their grade, if recorded.' }}</p></div>
+    <div class="toolbar-controls">
+      <label for="grade-course-filter" class="sr-only">Select a course</label>
+      <p-select inputId="grade-course-filter" [options]="courseFilterOptions()" optionLabel="label" optionValue="value" [formControl]="courseFilterControl" placeholder="Select a course" ariaLabel="Filter grades by course" appendTo="body" size="small" styleClass="course-filter" />
+      <span id="status-filter-label" class="sr-only">Filter by status</span>
+      <p-selectbutton [options]="statusFilterOptions()" optionLabel="label" optionValue="value" [allowEmpty]="false" [formControl]="statusFilterControl" ariaLabelledBy="status-filter-label" size="small" />
+      <p-iconfield iconPosition="left" class="search-field">
+        <p-inputicon styleClass="pi pi-search" />
+        <label for="grade-search" class="sr-only">Search student or course</label>
+        <input id="grade-search" pInputText pSize="small" type="search" placeholder="Search student or course" [value]="searchTerm()" (input)="updateSearch($event)" />
+      </p-iconfield>
+    </div>
+  </div>
+  @if (loading()) {
+    <div class="loading-state" role="status" aria-live="polite"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i>Loading grade records…</div>
+  } @else if (loadError()) {
+    <div class="table-empty"><i class="pi pi-exclamation-circle" aria-hidden="true"></i><strong>Grade records unavailable</strong><span>Use the refresh action above to try again.</span></div>
+  } @else {
+    <p-table [value]="filteredRecords()" dataKey="id" sortField="studentSortKey" [sortOrder]="1" [rows]="10" [paginator]="filteredRecords().length > 10" [rowsPerPageOptions]="[10, 25, 50]" [rowHover]="true" ariaLabel="Grade records">
+      <ng-template #header>
+        <tr>
+          <th scope="col" pSortableColumn="studentSortKey">Student <p-sortIcon field="studentSortKey" /></th>
+          <th scope="col" pSortableColumn="courseLabel">Course <p-sortIcon field="courseLabel" /></th>
+          <th scope="col" pSortableColumn="gradeSortValue" class="grade-column">Grade <p-sortIcon field="gradeSortValue" /></th>
+          <th scope="col" pSortableColumn="statusLabel">Status <p-sortIcon field="statusLabel" /></th>
+          <th scope="col" class="table-action-heading"><span class="sr-only">Actions</span></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-record>
+        <tr>
+          <th scope="row" data-label="Student"><div class="student-cell"><span class="student-avatar" aria-hidden="true">{{ record.initials }}</span><strong>{{ record.studentName }}</strong></div></th>
+          <td data-label="Course">{{ record.courseLabel }}</td>
+          @if (editingId() === record.id) {
+            <td data-label="Grade" class="grade-column" colspan="3">
+              <form class="inline-grade-form" [formGroup]="gradeForm" (ngSubmit)="saveGrade(record)" (keydown.escape)="cancelEdit()">
+                <p-inputnumber formControlName="grade" inputId="grade-input" [ariaLabel]="'Grade for ' + record.studentName + ', 0 to 100'" [ariaDescribedBy]="gradeForm.controls.grade.touched && gradeForm.controls.grade.invalid ? 'grade-error' : ''" [min]="0" [max]="100" [minFractionDigits]="0" [maxFractionDigits]="2" [useGrouping]="false" [autofocus]="true" [invalid]="gradeForm.controls.grade.touched && gradeForm.controls.grade.invalid" size="small" styleClass="inline-grade-input" />
+                <button pButton type="submit" size="small" [loading]="gradeSaving()" [attr.aria-label]="'Save grade for ' + record.studentName"><i class="pi pi-check" pButtonIcon></i></button>
+                <button pButton type="button" size="small" severity="secondary" [text]="true" [disabled]="gradeSaving()" [attr.aria-label]="'Cancel editing grade for ' + record.studentName" (click)="cancelEdit()"><i class="pi pi-times" pButtonIcon></i></button>
+              </form>
+              @if (gradeForm.controls.grade.touched && gradeForm.controls.grade.invalid) {
+                <small class="field-error" id="grade-error">Enter a grade between 0 and 100.</small>
+              }
+              @if (gradeSaveError()) {
+                <p-message severity="error" size="small" variant="simple" styleClass="inline-error">{{ gradeSaveError() }}</p-message>
+              }
+            </td>
+          } @else {
+            <td data-label="Grade" class="grade-column"><span class="grade-value">@if (record.grade === null) {<span class="muted">—</span>} @else {{{ record.grade }}<small> / 100</small>}</span></td>
+            <td data-label="Status"><app-grade-status-tag [grade]="record.grade" /></td>
+            <td data-label="Actions" class="table-action-cell">
+              <button pButton type="button" size="small" severity="secondary" [text]="true" [id]="'edit-grade-' + record.id" [attr.aria-label]="'Edit grade for ' + record.studentName" [disabled]="gradeSaving()" (click)="startEdit(record)"><i class="pi pi-pencil" pButtonIcon></i><span pButtonLabel>Edit grade</span></button>
+            </td>
+          }
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage><tr><td colspan="5"><div class="table-empty"><i class="pi pi-search" aria-hidden="true"></i><strong>{{ selectedCourseTitle() ? 'No grade records for this course yet' : store.gradeRows().length === 0 ? 'No enrollment records to show' : 'No matching grade records' }}</strong><span>{{ selectedCourseTitle() ? 'Enroll students in an offering of this course to see and update their grades.' : store.gradeRows().length === 0 ? 'Records will appear here after students are enrolled in course offerings.' : 'Try a different search or status filter.' }}</span></div></td></tr></ng-template>
+    </p-table>
+  }
+</p-card>

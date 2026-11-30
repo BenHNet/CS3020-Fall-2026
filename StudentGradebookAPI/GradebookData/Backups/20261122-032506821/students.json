@@ -1,0 +1,97 @@
+[
+  {
+    "StudentId": "be238fd6-9878-4fe4-840f-cddd4018f51d",
+    "FirstName": "Ava",
+    "LastName": "Martinez"
+  },
+  {
+    "StudentId": "7c91c84c-2c2a-4688-a9fe-0c2148fe003d",
+    "FirstName": "Liam",
+    "LastName": "Chen"
+  },
+  {
+    "StudentId": "dc98f6cf-aa90-432f-a7e0-9ed0fd747269",
+    "FirstName": "Sophia",
+    "LastName": "Patel"
+  },
+  {
+    "StudentId": "a10b0d83-4582-4951-b483-dd6b9354a934",
+    "FirstName": "Noah",
+    "LastName": "Johnson"
+  },
+  {
+    "StudentId": "30c510b8-5a1c-4168-8b38-4de434f30bdd",
+    "FirstName": "Mia",
+    "LastName": "Nguyen"
+  },
+  {
+    "StudentId": "968d7754-1ebe-41aa-8eb7-db2247c20fcd",
+    "FirstName": "Ethan",
+    "LastName": "Brooks"
+  },
+  {
+    "StudentId": "d1cc105a-6c17-402d-b8dd-fb4df9e07c91",
+    "FirstName": "Isabella",
+    "LastName": "Rossi"
+  },
+  {
+    "StudentId": "075d1554-7c7f-4b5b-9ce6-695c452fa4a9",
+    "FirstName": "Lucas",
+    "LastName": "Kim"
+  },
+  {
+    "StudentId": "c03b1cee-7b63-46ad-a22c-72a2b5330db8",
+    "FirstName": "Amelia",
+    "LastName": "Davis"
+  },
+  {
+    "StudentId": "685178fe-3644-494a-ae05-05bdab0e310d",
+    "FirstName": "Mason",
+    "LastName": "Clark"
+  },
+  {
+    "StudentId": "7ee3c9f0-4027-4187-9fd2-b0a13da33cfb",
+    "FirstName": "Harper",
+    "LastName": "Lewis"
+  },
+  {
+    "StudentId": "f89957f6-76e0-4b8b-9a73-751ed9d7be53",
+    "FirstName": "Logan",
+    "LastName": "Walker"
+  },
+  {
+    "StudentId": "996f4801-e86f-42f7-a6a1-051736bba319",
+    "FirstName": "Evelyn",
+    "LastName": "Hall"
+  },
+  {
+    "StudentId": "34b874fc-9d59-49b4-8897-2590c058b3d6",
+    "FirstName": "James",
+    "LastName": "Young"
+  },
+  {
+    "StudentId": "73dbeb17-b0f5-46cd-af4b-926ec0e90fa5",
+    "FirstName": "Abigail",
+    "LastName": "King"
+  },
+  {
+    "StudentId": "ad107d2b-fc04-44f4-a5ba-db1fda8d6d8c",
+    "FirstName": "Benjamin",
+    "LastName": "Wright"
+  },
+  {
+    "StudentId": "e8017f1e-1464-4b57-b5ba-a27f9263c77d",
+    "FirstName": "Ella",
+    "LastName": "Scott"
+  },
+  {
+    "StudentId": "ab23e30a-c832-4214-bc89-ddb15a8be41f",
+    "FirstName": "Henry",
+    "LastName": "Green"
+  },
+  {
+    "StudentId": "a144d1f5-6fa5-46fb-8f99-57c6d94e6275",
+    "FirstName": "Elizandro ",
+    "LastName": "Duran"
+  }
+]

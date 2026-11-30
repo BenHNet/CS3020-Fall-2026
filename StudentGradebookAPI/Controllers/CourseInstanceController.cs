@@ -1,110 +1,58 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using StudentGradebookLibrary.Managers;
 using StudentGradebookLibrary.Models;
-using System;
-using System.Collections.Generic;
 
-namespace StudentGradebookAPI.Controllers
+namespace StudentGradebookAPI.Controllers;
+
+[ApiController]
+[Route("[controller]")]
+public class CourseInstanceController : ControllerBase
 {
-    [ApiController]
-    [Route("[controller]")]
-    public class CourseInstanceController : ControllerBase
+    private readonly ICourseManager _courseManager;
+    private readonly ICourseInstanceManager _manager;
+
+    public CourseInstanceController(ICourseManager courseManager, ICourseInstanceManager manager)
     {
-
-
-        private readonly ICourseInstanceManager _manager;
-
-        public CourseInstanceController(ICourseInstanceManager manager)
-        {
-            _manager = manager;
-        }
-
-        [HttpGet]
-        public ActionResult<IEnumerable<CourseInstance>> Get()
-        {
-            return Ok(_manager.GetList());
-        }
-
-        // Find a course instance using the ID from the URL.
-        [HttpGet("{id:guid}")]
-        public ActionResult<CourseInstance> GetById(Guid id)
-        {
-            var instance = _manager.Get(id);
-
-            if (instance == null)
-            {
-                return NotFound();
-            }
-
-            return Ok(instance);
-        }
-
-        // Use the submitted values to create a course instance.
-        [HttpPost]
-        public ActionResult<CourseInstance> Create(
-            [FromBody] CreateCourseInstanceRequest request)
-        {
-            var instance = _manager.Create(
-                request.CourseID,
-                request.CourseTerm,
-                request.CourseYear);
-
-            // Include a URL where the new instance can be retrieved.
-            return CreatedAtAction(
-                nameof(GetById),
-                new { id = instance.CourseInstanceID },
-                instance);
-        }
-
-        // Update the semester and year of an existing instance.
-        [HttpPut]
-        public IActionResult Update(
-            [FromBody] UpdateCourseInstanceRequest request)
-        {
-            var instance = _manager.Get(request.CourseInstanceID);
-
-            // Make sure the instance exists before updating it.
-            if (instance == null)
-            {
-                return NotFound();
-            }
-
-            _manager.Update(
-                request.CourseInstanceID,
-                request.CourseTerm,
-                request.CourseYear);
-
-            return NoContent();
-        }
-
-        // Remove the instance with the matching ID.
-        [HttpDelete("{id:guid}")]
-        public IActionResult Delete(Guid id)
-        {
-            bool deleted = _manager.Delete(id);
-
-            if (!deleted)
-            {
-                return NotFound();
-            }
-
-            return NoContent();
-        }
+        _courseManager = courseManager;
+        _manager = manager;
     }
 
-    // Data needed to create a course instance.
-    public class CreateCourseInstanceRequest
+    [HttpGet]
+    public ActionResult<List<CourseInstance>> Get() => Ok(_manager.GetList());
+
+    [HttpGet("{id:guid}")]
+    public ActionResult<CourseInstance> GetById(Guid id)
     {
-        public Guid CourseID { get; set; }
-        public Semester CourseTerm { get; set; }
-        public int CourseYear { get; set; }
+        var instance = _manager.Get(id);
+        return instance == null ? NotFound("Course instance not found.") : Ok(instance);
     }
 
-    // Data needed to update a course instance.
-    public class UpdateCourseInstanceRequest
+    [HttpPost]
+    public ActionResult<CourseInstance> Post([FromBody] CreateCourseInstanceRequest request)
     {
-        public Guid CourseInstanceID { get; set; }
-        public Semester CourseTerm { get; set; }
-        public int CourseYear { get; set; }
+        if (request.CourseID == Guid.Empty || !Enum.IsDefined(request.CourseTerm))
+        {
+            return BadRequest("A course and valid course term are required.");
+        }
+
+        if (request.CourseYear is < 1900 or > 2200)
+        {
+            return BadRequest("Course year must be between 1900 and 2200.");
+        }
+
+        if (_courseManager.Get(request.CourseID) == null)
+        {
+            return NotFound("Course not found.");
+        }
+
+        var instance = _manager.Create(request.CourseID, request.CourseTerm, request.CourseYear);
+        return CreatedAtAction(nameof(GetById), new { id = instance.CourseInstanceID }, instance);
     }
+}
+
+public sealed class CreateCourseInstanceRequest
+{
+    public Guid CourseID { get; set; }
+    public Semester CourseTerm { get; set; }
+    public int CourseYear { get; set; }
 }

@@ -1,0 +1,63 @@
+<section class="page-heading" aria-labelledby="page-title">
+  <div>
+    <p class="eyebrow">COURSE OVERVIEW</p>
+    @if (course(); as currentCourse) {
+      <h1 id="page-title">{{ currentCourse.title }}</h1>
+      <p class="page-description">{{ currentCourse.description }}</p>
+    } @else {
+      <h1 id="page-title">Course details</h1>
+      <p class="page-description">Students, grades, and progress for this course.</p>
+    }
+  </div>
+  <div class="heading-actions">
+    <p-button label="Back to courses" icon="pi pi-arrow-left" severity="secondary" [outlined]="true" routerLink="/courses" />
+    @if (course(); as currentCourse) {
+      <p-button label="Update grades" icon="pi pi-pencil" [routerLink]="['/gradebook']" [queryParams]="{ course: currentCourse.courseID }" />
+    }
+  </div>
+</section>
+
+@if (store.loading()) {
+  <div class="loading-state" role="status" aria-live="polite"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i>Loading course details…</div>
+} @else if (store.loadError()) {
+  <div class="table-empty"><i class="pi pi-exclamation-circle" aria-hidden="true"></i><strong>Course details unavailable</strong><span>Use the refresh action above to try again.</span></div>
+} @else if (!course()) {
+  <div class="table-empty"><i class="pi pi-book" aria-hidden="true"></i><strong>Course not found</strong><span>This course may have been removed or is no longer available.</span></div>
+} @else {
+  @if (store.enrollmentWarning()) {
+    <p-message severity="warn" icon="pi pi-exclamation-triangle" styleClass="app-notice">{{ store.enrollmentWarning() }}</p-message>
+  }
+
+  <section class="metrics-grid course-metrics" aria-label="Course analytics">
+    <app-metric-card label="Students" [value]="studentCount().toString()" icon="pi pi-users" [caption]="rows().length + ' enrollment records across all terms'" />
+    <app-metric-card label="Average grade" [value]="average() === null ? '—' : average() + '%'" icon="pi pi-chart-line" [caption]="average() === null ? 'No grades recorded yet' : 'Based on ' + gradedCount() + ' graded enrollments'" />
+    <app-metric-card label="Pass rate" [value]="passRate() === null ? '—' : passRate() + '%'" icon="pi pi-check-circle" [caption]="passRate() === null ? 'No grades recorded yet' : counts().passing + ' passing out of ' + gradedCount() + ' graded'" />
+    <app-metric-card label="Needs attention" [value]="(counts().failing + counts().ungraded).toString()" icon="pi pi-flag" [caption]="counts().failing + ' failing · ' + counts().ungraded + ' ungraded'" />
+  </section>
+
+  <p-card styleClass="panel-card data-panel">
+    <div class="panel-header"><div><h2>Students</h2><p>Enrollments in this course across all terms.</p></div></div>
+    @if (rows().length === 0) {
+      <div class="table-empty"><i class="pi pi-users" aria-hidden="true"></i><strong>No students enrolled yet</strong><span>Enroll students in an offering of this course to see them here.</span></div>
+    } @else {
+      <p-table [value]="rows()" dataKey="enrollment.studentCourseInstanceID" [rowHover]="true" ariaLabel="Students enrolled in this course">
+        <ng-template #header>
+          <tr>
+            <th scope="col">Student</th>
+            <th scope="col">Offering</th>
+            <th scope="col">Grade</th>
+            <th scope="col">Status</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-row>
+          <tr>
+            <th scope="row" data-label="Student"><div class="student-cell"><span class="student-avatar" aria-hidden="true">{{ row.student.firstName.charAt(0) }}{{ row.student.lastName.charAt(0) }}</span><strong>{{ row.student.firstName }} {{ row.student.lastName }}</strong></div></th>
+            <td data-label="Offering">{{ store.offeringLabel(row.enrollment.courseInstanceID) }}</td>
+            <td data-label="Grade"><span class="grade-value">@if (row.enrollment.grade === null) {<span class="muted">—</span>} @else {{{ row.enrollment.grade }}<small> / 100</small>}</span></td>
+            <td data-label="Status"><app-grade-status-tag [grade]="row.enrollment.grade" /></td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  </p-card>
+}

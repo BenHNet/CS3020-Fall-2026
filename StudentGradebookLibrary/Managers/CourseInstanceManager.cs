@@ -1,18 +1,22 @@
 #nullable enable
 
 using StudentGradebookLibrary.Models;
+using StudentGradebookLibrary.Repos;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace StudentGradebookLibrary.Managers
 {
     public class CourseInstanceManager : ICourseInstanceManager
     {
-        private readonly List<CourseInstance> _courseInstances = new();
+        private readonly IRepo _repo;
+        private readonly List<CourseInstance> _courseInstances;
 
-        public CourseInstanceManager()
+        public CourseInstanceManager(IRepo repo)
         {
-            _courseInstances = GetList();
+            _repo = repo;
+            _courseInstances = _repo.GetCourseInstances();
         }
 
         // Schedule an instance of an existing course.
@@ -22,13 +26,14 @@ namespace StudentGradebookLibrary.Managers
                 Guid.NewGuid(), courseId, semester, year);
 
             _courseInstances.Add(instance);
+            _repo.SaveCourseInstances(_courseInstances);
             return instance;
         }
 
         // Return a copy so callers can't add or remove entries directly.
         public List<CourseInstance> GetList()
         {
-            return new List<CourseInstance>(_courseInstances);
+            return _courseInstances.ToList();
         }
 
         // Return null if there is no instance with this ID.
@@ -57,7 +62,7 @@ namespace StudentGradebookLibrary.Managers
 
             instance.CourseTerm = semester;
             instance.CourseYear = year;
-
+            _repo.SaveCourseInstances(_courseInstances);
         }
     }
 }

@@ -1,25 +1,39 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using StudentGradebookLibrary.Managers;
 using StudentGradebookLibrary.Models;
-using System.Collections.Generic;
 
-namespace StudentGradebookAPI.Controllers
+namespace StudentGradebookAPI.Controllers;
+
+[ApiController]
+[Route("[controller]")]
+public class CourseController : ControllerBase
 {
-    [ApiController]
-    [Route("[controller]")]
-    public class CourseController : ControllerBase
+    private readonly ICourseManager _manager;
+
+    public CourseController(ICourseManager manager)
     {
-        private readonly ICourseManager _manager;
+        _manager = manager;
+    }
 
-        public CourseController(ICourseManager manager)
+    [HttpGet]
+    public ActionResult<List<Course>> Get() => Ok(_manager.GetList());
+
+    [HttpGet("{id:guid}")]
+    public ActionResult<Course> GetById(Guid id)
+    {
+        var course = _manager.Get(id);
+        return course == null ? NotFound("Course not found.") : Ok(course);
+    }
+
+    [HttpPost]
+    public ActionResult<Course> Post([FromBody] Course request)
+    {
+        if (string.IsNullOrWhiteSpace(request.Title) || string.IsNullOrWhiteSpace(request.Description))
         {
-            _manager = manager;
+            return BadRequest("Title and description are required.");
         }
 
-        [HttpGet]
-        public ActionResult<IEnumerable<Course>> Get()
-        {
-            return Ok(_manager.GetList());
-        }
+        var course = _manager.Create(request.Title, request.Description);
+        return CreatedAtAction(nameof(GetById), new { id = course.CourseID }, course);
     }
 }

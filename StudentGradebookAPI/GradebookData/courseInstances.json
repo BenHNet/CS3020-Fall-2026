@@ -1,0 +1,20 @@
+[
+  {
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d01",
+    "CourseID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88c01",
+    "CourseTerm": 2,
+    "CourseYear": 2026
+  },
+  {
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d02",
+    "CourseID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88c02",
+    "CourseTerm": 0,
+    "CourseYear": 2027
+  },
+  {
+    "CourseInstanceID": "e39a14c8-e3eb-4a23-9193-81a32e6be8c4",
+    "CourseID": "8c23f015-41f6-458c-8597-1812dfd75cb0",
+    "CourseTerm": 0,
+    "CourseYear": 2027
+  }
+]

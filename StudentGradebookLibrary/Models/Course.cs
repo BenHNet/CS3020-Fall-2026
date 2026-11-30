@@ -2,7 +2,7 @@ using System;
 
 namespace StudentGradebookLibrary.Models
 {
-    public class Course : ICourse
+    public class Course
     {
         public Guid CourseID { get; set; }
         public string Title { get; set; }
@@ -12,6 +12,12 @@ namespace StudentGradebookLibrary.Models
         {
             get { return this.Title; }
             set { this.Title = value; }
+        }
+
+        public Course()
+        {
+            Title = string.Empty;
+            Description = string.Empty;
         }
 
         public Course(Guid courseID, string title, string description)

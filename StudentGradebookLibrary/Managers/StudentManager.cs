@@ -10,16 +10,11 @@ namespace StudentGradebookLibrary.Managers
     public class StudentManager : IStudentManager
     {
         private List<IStudent> Students;
+        private readonly IRepo _repo;
 
-        // Repo used to save and load student data
-        private IRepo _repo;
-
-        public StudentManager()
+        public StudentManager(IRepo repo)
         {
-            // Use a JsonRepo by default
-            _repo = new JsonRepo();
-
-            // Load any students that were already saved
+            _repo = repo;
             Students = new List<IStudent>(_repo.GetStudents());
         }
 
@@ -90,7 +85,6 @@ namespace StudentGradebookLibrary.Managers
             }
         }
 
-        // Saves the current list of students using the repo
         private void Save()
         {
             _repo.SaveStudents(Students.Cast<Student>().ToList());

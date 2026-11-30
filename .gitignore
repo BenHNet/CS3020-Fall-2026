@@ -12,3 +12,7 @@
 /StudentGradebookAPI/Logs/
 /StudentGradebookAPI/StudentGradebookAPI.csproj.user
 /StudentGradeBookAngular/obj/Debug
+/StudentAngularApp/obj/
+/StudentAngularApp/bin/
+/StudentAngularApp/StudentAngularApp.esproj.user
+/session-state/

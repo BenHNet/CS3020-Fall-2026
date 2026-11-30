@@ -1,0 +1,14 @@
+[
+    {
+        "CourseID":  "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88c01",
+        "Title":  "CS 3020",
+        "Description":  "Advanced Object-Oriented Programming",
+        "CourseName":  "CS 3020"
+    },
+    {
+        "CourseID":  "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88c02",
+        "Title":  "CS 1400",
+        "Description":  "Fundamentals of Programming",
+        "CourseName":  "CS 1400"
+    }
+]

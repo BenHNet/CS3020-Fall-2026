@@ -1,16 +1,16 @@
 using Serilog;
-using StudentGradebookLibrary.Repos;
 using StudentGradebookLibrary.Managers;
+using StudentGradebookLibrary.Repos;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllers();
-
-// Singleton because the managers can be reused by all the different controller
+builder.Services.AddControllers().AddJsonOptions(options =>
+    options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddSingleton<IRepo, JsonRepo>();
+builder.Services.AddSingleton<ICourseManager, CourseManager>();
 builder.Services.AddSingleton<ICourseInstanceManager, CourseInstanceManager>();
-builder.Services.AddSingleton<ICourseManager, CourseManager>(provider => new CourseManager(provider.GetRequiredService<IRepo>()));
 builder.Services.AddSingleton<IStudentManager, StudentManager>();
 builder.Services.AddSingleton<IStudentCourseInstanceManager, StudentCourseInstanceManager>();
 

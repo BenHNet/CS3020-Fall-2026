@@ -8,7 +8,7 @@
         "DebugTarget": "https"
       },
       {
-        "Path": "StudentGradebookAngular\\StudentGradebookAngular.esproj",
+        "Path": "StudentAngularApp\\StudentAngularApp.esproj",
         "Action": "Start",
         "DebugTarget": "localhost (Edge)"
       }
