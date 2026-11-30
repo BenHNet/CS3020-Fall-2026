@@ -1,0 +1,9 @@
+:host {
+  display: block;
+  max-width: 640px;
+  margin: 48px auto;
+  padding: 32px 40px;
+  background: #FFFBF4;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(59, 42, 32, 0.12);
+}

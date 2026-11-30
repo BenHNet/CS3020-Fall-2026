@@ -6,16 +6,19 @@
 
 <table>
   <thead>
-    <tr><th>First name</th><th>Last name</th></tr>
+    <tr><th>First name</th>
+      <th>Last name</th></tr>
   </thead>
   <tbody>
     @for (s of students; track s.studentId) {
       <tr>
         <td>{{ s.firstName }}</td>
         <td>{{ s.lastName }}</td>
+        <th></th>
+        <td><button (click)="remove(s.studentId)">Delete</button></td>
       </tr>
     } @empty {
-      <tr><td colspan="2">No students yet</td></tr>
+      <tr><td colspan="3">No students yet</td></tr>
     }
   </tbody>
 </table>

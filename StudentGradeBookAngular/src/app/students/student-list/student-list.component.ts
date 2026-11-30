@@ -9,14 +9,23 @@ import { StudentService } from '../../services/student.service';
 })
 export class StudentListComponent implements OnInit {
   students: Student[] = [];
+  searchStudent = '';
   error = '';
 
   constructor(private service: StudentService) {}
 
   ngOnInit(): void {
+    this.load();
+  }
+  load(): void {
     this.service.getStudents().subscribe({
       next: data => this.students = data,
       error: () => this.error = 'Could not load students'
     });
   }
+
+  remove(studentId: string): void {
+    this.service.deleteStudent(studentId).subscribe(() => this.load());
+  }
+  
 }

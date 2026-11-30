@@ -1,16 +1,30 @@
-import { TestBed } from '@angular/core/testing';
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Student } from '../models/student';
 
-import { StudentService } from './student.service';
+@Injectable({ providedIn: 'root' })
+export class StudentService {
+  constructor(private http: HttpClient) {}
 
-describe('StudentService', () => {
-  let service: StudentService;
+  getStudents(): Observable<Student[]> {
+    return this.http.get<Student[]>('/api/Student');
+  }
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(StudentService);
-  });
 
-  it('should be created', () => {
-    expect(service).toBeTruthy();
-  });
-});
+  getStudent(id: string): Observable<Student> {
+    return this.http.get<Student>(`$'/api/Student'/${id}`);
+  }
+
+  addStudent(student: Partial<Student>): Observable<Student> {
+    return this.http.post<Student>('/api/Student', student);
+  }
+
+  updateStudent(id: string, student: Student): Observable<void> {
+    return this.http.put<void>(`$'/api/Student'/${id}`, student);
+  }
+
+  deleteStudent(id: string): Observable<void> {
+    return this.http.delete<void>(`$'/api/Student'/${id}`);
+  }
+}
