@@ -19,7 +19,7 @@ namespace StudentGradebookAPI.Controllers
         [HttpGet]
         public ActionResult<IEnumerable<Course>> Get()
         {
-            return Ok(_manager.GetList());
+            return Ok(_manager.GetAll());
         }
     }
 }

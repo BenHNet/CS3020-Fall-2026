@@ -4,7 +4,7 @@ namespace StudentGradebookLibrary.Models
 {
     public class Course : ICourse
     {
-        public Guid CourseID { get; set; }
+        public Guid CourseId { get; set; }
         public string Title { get; set; }
         public string Description { get; set; }
 
@@ -14,9 +14,9 @@ namespace StudentGradebookLibrary.Models
             set { this.Title = value; }
         }
 
-        public Course(Guid courseID, string title, string description)
+        public Course(Guid courseId, string title, string description)
         {
-            this.CourseID = courseID;
+            this.CourseId = courseId;
             this.Title = title;
             this.Description = description;
         }
