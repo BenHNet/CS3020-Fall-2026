@@ -1,0 +1,96 @@
+<section class="page-heading" aria-labelledby="page-title">
+  <div>
+    <p class="eyebrow">TEACHER WORKSPACE</p>
+    <h1 id="page-title">Home</h1>
+    <p class="page-description">A quick view of your students and what may need attention.</p>
+  </div>
+  <div class="heading-actions">
+    <p-button label="Browse students" icon="pi pi-users" severity="secondary" [outlined]="true" routerLink="/students" />
+    <p-button label="View analytics" icon="pi pi-chart-line" severity="secondary" [outlined]="true" routerLink="/analytics" />
+    <p-button label="Open gradebook" icon="pi pi-chart-bar" routerLink="/gradebook" />
+  </div>
+</section>
+
+<section class="metrics-grid" aria-label="Gradebook summary">
+  <app-metric-card label="Students" icon="pi pi-users" caption="In your directory" [value]="metricValue(store.students().length)" />
+  <app-metric-card label="Enrollments" icon="pi pi-book" caption="Across students" [value]="metricValue(store.gradeRows().length)" [tag]="ungradedTag()" tagSeverity="warn" />
+  <app-metric-card label="Average grade" icon="pi pi-chart-line" caption="Accepted range 0–100" [value]="metricValue(averageGrade(), 1)" [tag]="gradedTag()" />
+  <app-metric-card label="Course offerings" icon="pi pi-calendar" caption="Scheduled terms" [value]="metricValue(store.courseInstances().length)" [tag]="coursesTag()" />
+</section>
+
+<section class="overview-grid">
+  <p-card styleClass="panel-card data-panel">
+    <div class="panel-header">
+      <div><h2>Needs attention</h2><p>Enrollments that are ungraded or below {{ passingGrade }}.</p></div>
+      @if (!store.loading() && attentionRows().length > 0) {
+        <p-tag [value]="attentionRows().length + ' open'" severity="secondary" />
+      }
+    </div>
+    @if (store.loading()) {
+      <div class="loading-state" role="status" aria-live="polite"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i>Loading grade records…</div>
+    } @else if (store.gradeRows().length === 0) {
+      <div class="table-empty"><i class="pi pi-chart-bar" aria-hidden="true"></i><strong>No enrollment records yet</strong><span>Records will appear here after students are enrolled in course offerings.</span></div>
+    } @else if (attentionRows().length === 0) {
+      <div class="table-empty"><i class="pi pi-check-circle" aria-hidden="true"></i><strong>Nothing needs attention</strong><span>Every enrollment has a passing grade.</span></div>
+    } @else {
+      <p-table [value]="attentionPreview()" ariaLabel="Enrollments that need attention">
+        <ng-template #header><tr><th scope="col">Student</th><th scope="col">Course</th><th scope="col">Grade</th><th scope="col">Status</th></tr></ng-template>
+        <ng-template #body let-row>
+          <tr>
+            <th scope="row" data-label="Student"><div class="student-cell"><span class="student-avatar" aria-hidden="true">{{ row.student.firstName.charAt(0) }}{{ row.student.lastName.charAt(0) }}</span><strong>{{ row.student.firstName }} {{ row.student.lastName }}</strong></div></th>
+            <td data-label="Course">{{ store.offeringLabel(row.enrollment.courseInstanceID) }}</td>
+            <td data-label="Grade"><span class="grade-value">{{ row.enrollment.grade ?? '—' }}</span></td>
+            <td data-label="Status"><app-grade-status-tag [grade]="row.enrollment.grade" /></td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <div class="panel-footer">
+        <span>Showing {{ attentionPreview().length }} of {{ attentionRows().length }}</span>
+        <p-button label="Review in gradebook" icon="pi pi-arrow-right" iconPos="right" size="small" severity="secondary" [text]="true" routerLink="/gradebook" />
+      </div>
+    }
+  </p-card>
+
+  <div class="overview-side">
+    <p-card styleClass="panel-card">
+      <div class="panel-header"><div><h2>Grade status</h2><p>Share of enrollments by status.</p></div></div>
+      <p class="distribution-total">{{ metricValue(store.gradeRows().length) }} <span>enrollments</span></p>
+      <p-metergroup [value]="distribution()" aria-label="Grade status distribution">
+        <ng-template #label>
+          <ul class="distribution-list">
+            @for (item of distributionRows(); track item.status) {
+              <li><span class="legend-dot" [style.background]="item.color" aria-hidden="true"></span><span>{{ item.label }}</span><strong>{{ item.count }}</strong></li>
+            }
+          </ul>
+        </ng-template>
+      </p-metergroup>
+    </p-card>
+
+    <p-card styleClass="panel-card">
+      <div class="panel-header"><div><h2>Quick links</h2><p>Move between insights and your day-to-day work.</p></div></div>
+      <a class="action-link" routerLink="/students">
+        <span class="action-link-icon"><i class="pi pi-users" aria-hidden="true"></i></span>
+        <span class="action-link-copy"><strong>Browse students</strong><small>Search the student directory and open a profile.</small></span>
+        <i class="pi pi-arrow-right action-link-arrow" aria-hidden="true"></i>
+      </a>
+      <a class="action-link" routerLink="/gradebook">
+        <span class="action-link-icon"><i class="pi pi-chart-bar" aria-hidden="true"></i></span>
+        <span class="action-link-copy"><strong>Update grades</strong><small>Select a course and edit student grades in one place.</small></span>
+        <i class="pi pi-arrow-right action-link-arrow" aria-hidden="true"></i>
+      </a>
+      <a class="action-link" routerLink="/analytics">
+        <span class="action-link-icon"><i class="pi pi-chart-line" aria-hidden="true"></i></span>
+        <span class="action-link-copy"><strong>Explore analytics</strong><small>Compare enrollment and grade results across offerings.</small></span>
+        <i class="pi pi-arrow-right action-link-arrow" aria-hidden="true"></i>
+      </a>
+      <a class="action-link" routerLink="/courses">
+        <span class="action-link-icon"><i class="pi pi-book" aria-hidden="true"></i></span>
+        <span class="action-link-copy"><strong>Manage courses</strong><small>Add courses and schedule offerings by term.</small></span>
+        <i class="pi pi-arrow-right action-link-arrow" aria-hidden="true"></i>
+      </a>
+      @if (!store.loading() && store.students().length === 0 && !store.loadError()) {
+        <div class="inline-empty"><i class="pi pi-info-circle" aria-hidden="true"></i><span>Your directory is ready. Add a student to get started.</span></div>
+      }
+    </p-card>
+  </div>
+</section>

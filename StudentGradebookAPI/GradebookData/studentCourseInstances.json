@@ -1,0 +1,146 @@
+[
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e01",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b01",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d01",
+    "Grade": 92
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e02",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b02",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d01",
+    "Grade": 84
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e03",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b03",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d01",
+    "Grade": 45
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e04",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b01",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d02",
+    "Grade": 77
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e05",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b02",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d02",
+    "Grade": 0
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e06",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b04",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d02",
+    "Grade": 88
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e07",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b05",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d01",
+    "Grade": 91
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e08",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b06",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d02",
+    "Grade": 76
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e09",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b07",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d01",
+    "Grade": 83
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e10",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b08",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d02",
+    "Grade": null
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e11",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b09",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d01",
+    "Grade": 95
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e12",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b10",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d02",
+    "Grade": 87
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e13",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b11",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d01",
+    "Grade": 79
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e14",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b12",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d02",
+    "Grade": 93
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e15",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b13",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d01",
+    "Grade": 68
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e16",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b14",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d02",
+    "Grade": 86
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e17",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b15",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d01",
+    "Grade": 90
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e18",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b16",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d02",
+    "Grade": 81
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e19",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b17",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d01",
+    "Grade": null
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e20",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b18",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d02",
+    "Grade": 89
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e21",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b19",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d01",
+    "Grade": 74
+  },
+  {
+    "StudentCourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88e22",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b20",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d02",
+    "Grade": 96
+  },
+  {
+    "StudentCourseInstanceID": "a54f0cd7-d004-4076-b508-ab150dfec2f8",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b13",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d02",
+    "Grade": null
+  },
+  {
+    "StudentCourseInstanceID": "2882bf8c-7d6e-416a-bb43-03d0f84407e6",
+    "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b03",
+    "CourseInstanceID": "e39a14c8-e3eb-4a23-9193-81a32e6be8c4",
+    "Grade": null
+  }
+]

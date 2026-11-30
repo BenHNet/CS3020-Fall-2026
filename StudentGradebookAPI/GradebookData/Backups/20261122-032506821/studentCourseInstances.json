@@ -1,0 +1,362 @@
+[
+  {
+    "StudentCourseInstanceID": "bea074ae-c836-4071-a99b-ed5adf930918",
+    "StudentID": "be238fd6-9878-4fe4-840f-cddd4018f51d",
+    "CourseInstanceID": "e86f908f-0486-4481-8117-65d2b9985d38",
+    "Grade": 40
+  },
+  {
+    "StudentCourseInstanceID": "6ba0702c-d853-454b-b09d-ab089e7ab2c2",
+    "StudentID": "be238fd6-9878-4fe4-840f-cddd4018f51d",
+    "CourseInstanceID": "1c26918b-9569-448a-8121-c8cf754885b4",
+    "Grade": 86
+  },
+  {
+    "StudentCourseInstanceID": "9e454277-bb50-4b38-97b9-7506302f7f4e",
+    "StudentID": "be238fd6-9878-4fe4-840f-cddd4018f51d",
+    "CourseInstanceID": "e5595a72-5f0c-4fb6-beb1-606115d4bd57",
+    "Grade": 65
+  },
+  {
+    "StudentCourseInstanceID": "8fa00c01-511b-4d72-b367-a93cf19c4c01",
+    "StudentID": "7c91c84c-2c2a-4688-a9fe-0c2148fe003d",
+    "CourseInstanceID": "e5595a72-5f0c-4fb6-beb1-606115d4bd57",
+    "Grade": 96
+  },
+  {
+    "StudentCourseInstanceID": "db3c79b2-76e2-4e9e-bdd5-5e0dbd172378",
+    "StudentID": "7c91c84c-2c2a-4688-a9fe-0c2148fe003d",
+    "CourseInstanceID": "61eb515b-0f29-4bf9-a17b-57eded12ab8d",
+    "Grade": 72
+  },
+  {
+    "StudentCourseInstanceID": "52ee0a5f-24f6-40d9-a81e-f852426c96c3",
+    "StudentID": "7c91c84c-2c2a-4688-a9fe-0c2148fe003d",
+    "CourseInstanceID": "e86f908f-0486-4481-8117-65d2b9985d38",
+    "Grade": null
+  },
+  {
+    "StudentCourseInstanceID": "258148ac-edf1-409b-8e87-f8f76da3c6db",
+    "StudentID": "dc98f6cf-aa90-432f-a7e0-9ed0fd747269",
+    "CourseInstanceID": "1c26918b-9569-448a-8121-c8cf754885b4",
+    "Grade": 62
+  },
+  {
+    "StudentCourseInstanceID": "80bfee87-cc4d-4c7f-829f-fc13842fe1eb",
+    "StudentID": "dc98f6cf-aa90-432f-a7e0-9ed0fd747269",
+    "CourseInstanceID": "e86f908f-0486-4481-8117-65d2b9985d38",
+    "Grade": null
+  },
+  {
+    "StudentCourseInstanceID": "83407e30-3d02-4f45-8710-2a1811e27424",
+    "StudentID": "dc98f6cf-aa90-432f-a7e0-9ed0fd747269",
+    "CourseInstanceID": "e5595a72-5f0c-4fb6-beb1-606115d4bd57",
+    "Grade": 43
+  },
+  {
+    "StudentCourseInstanceID": "d6c3479e-1430-4e09-b170-ac0ee68927e0",
+    "StudentID": "dc98f6cf-aa90-432f-a7e0-9ed0fd747269",
+    "CourseInstanceID": "61eb515b-0f29-4bf9-a17b-57eded12ab8d",
+    "Grade": 91
+  },
+  {
+    "StudentCourseInstanceID": "3d9af0b0-8ed3-4c7b-bab2-78b9bc3b6c0a",
+    "StudentID": "a10b0d83-4582-4951-b483-dd6b9354a934",
+    "CourseInstanceID": "577b7f8b-6588-4c20-87b3-68bd7065d9c6",
+    "Grade": 90
+  },
+  {
+    "StudentCourseInstanceID": "b068844a-a360-48f8-ba7b-3213215922a2",
+    "StudentID": "a10b0d83-4582-4951-b483-dd6b9354a934",
+    "CourseInstanceID": "05212fc2-859d-4333-b9d6-855bac46a10d",
+    "Grade": 67
+  },
+  {
+    "StudentCourseInstanceID": "d98fa04d-19ee-4fb9-93ed-c102823f00e2",
+    "StudentID": "30c510b8-5a1c-4168-8b38-4de434f30bdd",
+    "CourseInstanceID": "784c65e3-3d1c-48b0-9968-fc95da119974",
+    "Grade": 88
+  },
+  {
+    "StudentCourseInstanceID": "4fa12642-18c3-460a-961d-b95a4eb5b965",
+    "StudentID": "30c510b8-5a1c-4168-8b38-4de434f30bdd",
+    "CourseInstanceID": "e5595a72-5f0c-4fb6-beb1-606115d4bd57",
+    "Grade": 74
+  },
+  {
+    "StudentCourseInstanceID": "ba94d039-ea6a-4f9b-9855-fbc03f0fb062",
+    "StudentID": "30c510b8-5a1c-4168-8b38-4de434f30bdd",
+    "CourseInstanceID": "1c26918b-9569-448a-8121-c8cf754885b4",
+    "Grade": 75
+  },
+  {
+    "StudentCourseInstanceID": "8cad2a97-d722-473a-90ad-4b9b2f8fcce8",
+    "StudentID": "30c510b8-5a1c-4168-8b38-4de434f30bdd",
+    "CourseInstanceID": "05212fc2-859d-4333-b9d6-855bac46a10d",
+    "Grade": 75
+  },
+  {
+    "StudentCourseInstanceID": "3fbe0f82-9d8b-4559-95bf-912e8abdf41e",
+    "StudentID": "968d7754-1ebe-41aa-8eb7-db2247c20fcd",
+    "CourseInstanceID": "784c65e3-3d1c-48b0-9968-fc95da119974",
+    "Grade": null
+  },
+  {
+    "StudentCourseInstanceID": "ff9c25c2-0046-468d-8a11-f1e5662dff73",
+    "StudentID": "968d7754-1ebe-41aa-8eb7-db2247c20fcd",
+    "CourseInstanceID": "1c26918b-9569-448a-8121-c8cf754885b4",
+    "Grade": 63
+  },
+  {
+    "StudentCourseInstanceID": "b8b4a5f0-da5e-484c-aef5-c735f3923562",
+    "StudentID": "d1cc105a-6c17-402d-b8dd-fb4df9e07c91",
+    "CourseInstanceID": "784c65e3-3d1c-48b0-9968-fc95da119974",
+    "Grade": 97
+  },
+  {
+    "StudentCourseInstanceID": "dc0a8e5c-aadf-4cbc-8859-6c3114c1a26f",
+    "StudentID": "d1cc105a-6c17-402d-b8dd-fb4df9e07c91",
+    "CourseInstanceID": "f4aec694-dce4-48e4-8052-16523fcd1732",
+    "Grade": 98
+  },
+  {
+    "StudentCourseInstanceID": "1311ca0f-a193-4fd1-84d1-81c2b5751b9d",
+    "StudentID": "d1cc105a-6c17-402d-b8dd-fb4df9e07c91",
+    "CourseInstanceID": "05212fc2-859d-4333-b9d6-855bac46a10d",
+    "Grade": 62
+  },
+  {
+    "StudentCourseInstanceID": "16ef2625-d93d-4b44-98bf-7ab618c61d49",
+    "StudentID": "d1cc105a-6c17-402d-b8dd-fb4df9e07c91",
+    "CourseInstanceID": "61eb515b-0f29-4bf9-a17b-57eded12ab8d",
+    "Grade": 97
+  },
+  {
+    "StudentCourseInstanceID": "217b3434-9fcb-4d4b-b6f4-4c7f6a12eafb",
+    "StudentID": "075d1554-7c7f-4b5b-9ce6-695c452fa4a9",
+    "CourseInstanceID": "577b7f8b-6588-4c20-87b3-68bd7065d9c6",
+    "Grade": 70
+  },
+  {
+    "StudentCourseInstanceID": "aa0ad8d6-471f-4ab9-bc94-4023c0026e70",
+    "StudentID": "075d1554-7c7f-4b5b-9ce6-695c452fa4a9",
+    "CourseInstanceID": "e5595a72-5f0c-4fb6-beb1-606115d4bd57",
+    "Grade": null
+  },
+  {
+    "StudentCourseInstanceID": "c8c61735-7846-46e4-a4d6-5de6d305446a",
+    "StudentID": "c03b1cee-7b63-46ad-a22c-72a2b5330db8",
+    "CourseInstanceID": "f4aec694-dce4-48e4-8052-16523fcd1732",
+    "Grade": 75
+  },
+  {
+    "StudentCourseInstanceID": "75e83c4a-3364-4f18-a894-a6442073ecaf",
+    "StudentID": "c03b1cee-7b63-46ad-a22c-72a2b5330db8",
+    "CourseInstanceID": "e5595a72-5f0c-4fb6-beb1-606115d4bd57",
+    "Grade": 92
+  },
+  {
+    "StudentCourseInstanceID": "ebcb80a8-0507-4f94-9b11-bb2ff7606bab",
+    "StudentID": "685178fe-3644-494a-ae05-05bdab0e310d",
+    "CourseInstanceID": "087cb8ec-6dc7-4cd7-bfd0-b77d766eec06",
+    "Grade": null
+  },
+  {
+    "StudentCourseInstanceID": "194fadf4-19c4-4898-b2a5-aebf9c806d74",
+    "StudentID": "685178fe-3644-494a-ae05-05bdab0e310d",
+    "CourseInstanceID": "784c65e3-3d1c-48b0-9968-fc95da119974",
+    "Grade": 77
+  },
+  {
+    "StudentCourseInstanceID": "b72f02bc-0bc1-416f-8901-690c5e162c16",
+    "StudentID": "685178fe-3644-494a-ae05-05bdab0e310d",
+    "CourseInstanceID": "577b7f8b-6588-4c20-87b3-68bd7065d9c6",
+    "Grade": 74
+  },
+  {
+    "StudentCourseInstanceID": "83046782-772f-41e3-8a54-f674e4ddc1ec",
+    "StudentID": "7ee3c9f0-4027-4187-9fd2-b0a13da33cfb",
+    "CourseInstanceID": "05212fc2-859d-4333-b9d6-855bac46a10d",
+    "Grade": null
+  },
+  {
+    "StudentCourseInstanceID": "b2fa01d1-a54c-43fa-9ca6-7515ad561d90",
+    "StudentID": "7ee3c9f0-4027-4187-9fd2-b0a13da33cfb",
+    "CourseInstanceID": "577b7f8b-6588-4c20-87b3-68bd7065d9c6",
+    "Grade": null
+  },
+  {
+    "StudentCourseInstanceID": "b0983aca-9fcc-42a5-a48c-68e4de645069",
+    "StudentID": "7ee3c9f0-4027-4187-9fd2-b0a13da33cfb",
+    "CourseInstanceID": "61eb515b-0f29-4bf9-a17b-57eded12ab8d",
+    "Grade": 64
+  },
+  {
+    "StudentCourseInstanceID": "921867cd-0389-4493-958b-223976b4943f",
+    "StudentID": "7ee3c9f0-4027-4187-9fd2-b0a13da33cfb",
+    "CourseInstanceID": "f4aec694-dce4-48e4-8052-16523fcd1732",
+    "Grade": 84
+  },
+  {
+    "StudentCourseInstanceID": "d2dced0f-1ff7-475a-aad2-2e3385b1fbfc",
+    "StudentID": "f89957f6-76e0-4b8b-9a73-751ed9d7be53",
+    "CourseInstanceID": "1c26918b-9569-448a-8121-c8cf754885b4",
+    "Grade": 40
+  },
+  {
+    "StudentCourseInstanceID": "74ae8e2f-916e-4ad1-ac4d-f5fa4b1ac355",
+    "StudentID": "f89957f6-76e0-4b8b-9a73-751ed9d7be53",
+    "CourseInstanceID": "784c65e3-3d1c-48b0-9968-fc95da119974",
+    "Grade": 98
+  },
+  {
+    "StudentCourseInstanceID": "87231365-2061-4388-a0a8-f889d2405f64",
+    "StudentID": "996f4801-e86f-42f7-a6a1-051736bba319",
+    "CourseInstanceID": "f4aec694-dce4-48e4-8052-16523fcd1732",
+    "Grade": 97
+  },
+  {
+    "StudentCourseInstanceID": "53def80d-515c-40e7-8986-80582612ef7e",
+    "StudentID": "996f4801-e86f-42f7-a6a1-051736bba319",
+    "CourseInstanceID": "087cb8ec-6dc7-4cd7-bfd0-b77d766eec06",
+    "Grade": 75
+  },
+  {
+    "StudentCourseInstanceID": "d1e331f3-15d3-4ad6-926e-1650e3e910f6",
+    "StudentID": "996f4801-e86f-42f7-a6a1-051736bba319",
+    "CourseInstanceID": "e86f908f-0486-4481-8117-65d2b9985d38",
+    "Grade": 67
+  },
+  {
+    "StudentCourseInstanceID": "69c06c52-3274-471f-9d4b-aecd87a45146",
+    "StudentID": "34b874fc-9d59-49b4-8897-2590c058b3d6",
+    "CourseInstanceID": "1c26918b-9569-448a-8121-c8cf754885b4",
+    "Grade": 51
+  },
+  {
+    "StudentCourseInstanceID": "15286d3e-aaba-4724-ad5c-64d8c4e7ad24",
+    "StudentID": "34b874fc-9d59-49b4-8897-2590c058b3d6",
+    "CourseInstanceID": "e5595a72-5f0c-4fb6-beb1-606115d4bd57",
+    "Grade": 93
+  },
+  {
+    "StudentCourseInstanceID": "58dbaa80-572f-4dc0-b8d5-6fe364bb89c0",
+    "StudentID": "34b874fc-9d59-49b4-8897-2590c058b3d6",
+    "CourseInstanceID": "f4aec694-dce4-48e4-8052-16523fcd1732",
+    "Grade": 72
+  },
+  {
+    "StudentCourseInstanceID": "5cf9caa2-3c96-4b51-bd5c-f9130c37cc26",
+    "StudentID": "34b874fc-9d59-49b4-8897-2590c058b3d6",
+    "CourseInstanceID": "784c65e3-3d1c-48b0-9968-fc95da119974",
+    "Grade": 96
+  },
+  {
+    "StudentCourseInstanceID": "817cf3ce-508f-450c-b30a-e8067a7133e1",
+    "StudentID": "73dbeb17-b0f5-46cd-af4b-926ec0e90fa5",
+    "CourseInstanceID": "1c26918b-9569-448a-8121-c8cf754885b4",
+    "Grade": 55
+  },
+  {
+    "StudentCourseInstanceID": "50161254-203a-4894-9a98-a249dd20ffcc",
+    "StudentID": "73dbeb17-b0f5-46cd-af4b-926ec0e90fa5",
+    "CourseInstanceID": "577b7f8b-6588-4c20-87b3-68bd7065d9c6",
+    "Grade": 84
+  },
+  {
+    "StudentCourseInstanceID": "5cb383cc-1be9-4ff2-b14b-6ad24b359136",
+    "StudentID": "73dbeb17-b0f5-46cd-af4b-926ec0e90fa5",
+    "CourseInstanceID": "087cb8ec-6dc7-4cd7-bfd0-b77d766eec06",
+    "Grade": 92
+  },
+  {
+    "StudentCourseInstanceID": "8bd25e46-3772-48fe-b29f-c1ad640a5ad3",
+    "StudentID": "73dbeb17-b0f5-46cd-af4b-926ec0e90fa5",
+    "CourseInstanceID": "e86f908f-0486-4481-8117-65d2b9985d38",
+    "Grade": 78
+  },
+  {
+    "StudentCourseInstanceID": "52f83a67-c160-4d4e-8605-a460e901b8fd",
+    "StudentID": "ad107d2b-fc04-44f4-a5ba-db1fda8d6d8c",
+    "CourseInstanceID": "1c26918b-9569-448a-8121-c8cf754885b4",
+    "Grade": 40
+  },
+  {
+    "StudentCourseInstanceID": "b53a96ee-3590-4767-9f27-d58d468a44fa",
+    "StudentID": "ad107d2b-fc04-44f4-a5ba-db1fda8d6d8c",
+    "CourseInstanceID": "577b7f8b-6588-4c20-87b3-68bd7065d9c6",
+    "Grade": 86
+  },
+  {
+    "StudentCourseInstanceID": "857fd49b-fd3c-4c8e-815d-3345596e7761",
+    "StudentID": "ad107d2b-fc04-44f4-a5ba-db1fda8d6d8c",
+    "CourseInstanceID": "e86f908f-0486-4481-8117-65d2b9985d38",
+    "Grade": 48
+  },
+  {
+    "StudentCourseInstanceID": "742ca9ce-4b6f-4b02-a22c-c1f0c8157b56",
+    "StudentID": "ad107d2b-fc04-44f4-a5ba-db1fda8d6d8c",
+    "CourseInstanceID": "f4aec694-dce4-48e4-8052-16523fcd1732",
+    "Grade": 71
+  },
+  {
+    "StudentCourseInstanceID": "25cf100b-7a63-4d8e-920e-be3994ce9471",
+    "StudentID": "e8017f1e-1464-4b57-b5ba-a27f9263c77d",
+    "CourseInstanceID": "577b7f8b-6588-4c20-87b3-68bd7065d9c6",
+    "Grade": 82
+  },
+  {
+    "StudentCourseInstanceID": "815dbdd8-2b84-426e-8f27-7e1c3bc29e70",
+    "StudentID": "e8017f1e-1464-4b57-b5ba-a27f9263c77d",
+    "CourseInstanceID": "e5595a72-5f0c-4fb6-beb1-606115d4bd57",
+    "Grade": 91
+  },
+  {
+    "StudentCourseInstanceID": "93f1c396-b8cf-48b7-adec-e794748141ce",
+    "StudentID": "e8017f1e-1464-4b57-b5ba-a27f9263c77d",
+    "CourseInstanceID": "087cb8ec-6dc7-4cd7-bfd0-b77d766eec06",
+    "Grade": null
+  },
+  {
+    "StudentCourseInstanceID": "7fa18058-4ce2-4765-848b-443995e60c1e",
+    "StudentID": "e8017f1e-1464-4b57-b5ba-a27f9263c77d",
+    "CourseInstanceID": "e86f908f-0486-4481-8117-65d2b9985d38",
+    "Grade": null
+  },
+  {
+    "StudentCourseInstanceID": "9c748a47-d7af-47aa-88dd-3a2dc8b6e2ee",
+    "StudentID": "ab23e30a-c832-4214-bc89-ddb15a8be41f",
+    "CourseInstanceID": "05212fc2-859d-4333-b9d6-855bac46a10d",
+    "Grade": 87
+  },
+  {
+    "StudentCourseInstanceID": "e163e52c-1fcf-4e1d-9d73-3c7832888139",
+    "StudentID": "ab23e30a-c832-4214-bc89-ddb15a8be41f",
+    "CourseInstanceID": "087cb8ec-6dc7-4cd7-bfd0-b77d766eec06",
+    "Grade": null
+  },
+  {
+    "StudentCourseInstanceID": "79948c75-9635-4581-9cd0-521666198073",
+    "StudentID": "ab23e30a-c832-4214-bc89-ddb15a8be41f",
+    "CourseInstanceID": "784c65e3-3d1c-48b0-9968-fc95da119974",
+    "Grade": 85
+  },
+  {
+    "StudentCourseInstanceID": "92711979-53a5-48d7-bf61-75523a9cb031",
+    "StudentID": "968d7754-1ebe-41aa-8eb7-db2247c20fcd",
+    "CourseInstanceID": "087cb8ec-6dc7-4cd7-bfd0-b77d766eec06",
+    "Grade": 87
+  },
+  {
+    "StudentCourseInstanceID": "eb82dc70-eb78-43a5-b435-2024a044d746",
+    "StudentID": "a144d1f5-6fa5-46fb-8f99-57c6d94e6275",
+    "CourseInstanceID": "05212fc2-859d-4333-b9d6-855bac46a10d",
+    "Grade": 98
+  },
+  {
+    "StudentCourseInstanceID": "e07b4381-7f4f-4536-96fd-906258d0c302",
+    "StudentID": "a144d1f5-6fa5-46fb-8f99-57c6d94e6275",
+    "CourseInstanceID": "e5595a72-5f0c-4fb6-beb1-606115d4bd57",
+    "Grade": 67
+  }
+]

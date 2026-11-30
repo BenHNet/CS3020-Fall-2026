@@ -9,10 +9,17 @@ namespace StudentGradebookAPI.Controllers
     public class StudentCourseInstanceController : ControllerBase
     {
         private readonly IStudentCourseInstanceManager _manager;
+        private readonly IStudentManager _studentManager;
+        private readonly ICourseInstanceManager _courseInstanceManager;
 
-        public StudentCourseInstanceController(IStudentCourseInstanceManager manager)
+        public StudentCourseInstanceController(
+            IStudentCourseInstanceManager manager,
+            IStudentManager studentManager,
+            ICourseInstanceManager courseInstanceManager)
         {
             _manager = manager;
+            _studentManager = studentManager;
+            _courseInstanceManager = courseInstanceManager;
         }
 
         // Enroll a student in a course instance
@@ -22,6 +29,16 @@ namespace StudentGradebookAPI.Controllers
             if (request.StudentID == Guid.Empty || request.CourseInstanceID == Guid.Empty)
             {
                 return BadRequest("StudentID and CourseInstanceID are required.");
+            }
+
+            if (_studentManager.Get(request.StudentID) == null)
+            {
+                return NotFound("Student not found.");
+            }
+
+            if (_courseInstanceManager.Get(request.CourseInstanceID) == null)
+            {
+                return NotFound("Course instance not found.");
             }
 
             try

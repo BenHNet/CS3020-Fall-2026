@@ -1,0 +1,56 @@
+[
+  {
+    "CourseInstanceID": "05212fc2-859d-4333-b9d6-855bac46a10d",
+    "CourseID": "24d93e35-51b8-459f-ac47-dd1fb42b560a",
+    "CourseTerm": 2,
+    "CourseYear": 2026
+  },
+  {
+    "CourseInstanceID": "577b7f8b-6588-4c20-87b3-68bd7065d9c6",
+    "CourseID": "24d93e35-51b8-459f-ac47-dd1fb42b560a",
+    "CourseTerm": 0,
+    "CourseYear": 2027
+  },
+  {
+    "CourseInstanceID": "1c26918b-9569-448a-8121-c8cf754885b4",
+    "CourseID": "a316e307-dedb-475e-af9e-9237e22cd788",
+    "CourseTerm": 0,
+    "CourseYear": 2026
+  },
+  {
+    "CourseInstanceID": "61eb515b-0f29-4bf9-a17b-57eded12ab8d",
+    "CourseID": "0311750c-5144-4546-aea2-8a3b90772ceb",
+    "CourseTerm": 2,
+    "CourseYear": 2025
+  },
+  {
+    "CourseInstanceID": "784c65e3-3d1c-48b0-9968-fc95da119974",
+    "CourseID": "0311750c-5144-4546-aea2-8a3b90772ceb",
+    "CourseTerm": 0,
+    "CourseYear": 2027
+  },
+  {
+    "CourseInstanceID": "e86f908f-0486-4481-8117-65d2b9985d38",
+    "CourseID": "8ed57158-5261-4022-9288-33a96200481c",
+    "CourseTerm": 2,
+    "CourseYear": 2026
+  },
+  {
+    "CourseInstanceID": "e5595a72-5f0c-4fb6-beb1-606115d4bd57",
+    "CourseID": "79f21c6d-beb4-4361-972a-4177a8a34e24",
+    "CourseTerm": 0,
+    "CourseYear": 2026
+  },
+  {
+    "CourseInstanceID": "087cb8ec-6dc7-4cd7-bfd0-b77d766eec06",
+    "CourseID": "79f21c6d-beb4-4361-972a-4177a8a34e24",
+    "CourseTerm": 0,
+    "CourseYear": 2027
+  },
+  {
+    "CourseInstanceID": "f4aec694-dce4-48e4-8052-16523fcd1732",
+    "CourseID": "62433a77-9351-4a27-8dbd-a72bacd92d43",
+    "CourseTerm": 2,
+    "CourseYear": 2025
+  }
+]

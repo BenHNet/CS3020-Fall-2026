@@ -1,0 +1,38 @@
+[
+  {
+    "CourseID": "24d93e35-51b8-459f-ac47-dd1fb42b560a",
+    "Title": "CS 3020",
+    "Description": "Advanced OO Programing with C#",
+    "CourseName": "CS 3020"
+  },
+  {
+    "CourseID": "a316e307-dedb-475e-af9e-9237e22cd788",
+    "Title": "CS 1400",
+    "Description": "Fundamentals of Programming",
+    "CourseName": "CS 1400"
+  },
+  {
+    "CourseID": "0311750c-5144-4546-aea2-8a3b90772ceb",
+    "Title": "CS 2420",
+    "Description": "Data Structures and Algorithms",
+    "CourseName": "CS 2420"
+  },
+  {
+    "CourseID": "8ed57158-5261-4022-9288-33a96200481c",
+    "Title": "CS 2550",
+    "Description": "Introduction to Databases",
+    "CourseName": "CS 2550"
+  },
+  {
+    "CourseID": "79f21c6d-beb4-4361-972a-4177a8a34e24",
+    "Title": "CS 3100",
+    "Description": "Operating Systems",
+    "CourseName": "CS 3100"
+  },
+  {
+    "CourseID": "62433a77-9351-4a27-8dbd-a72bacd92d43",
+    "Title": "MATH 2210",
+    "Description": "Calculus III",
+    "CourseName": "MATH 2210"
+  }
+]

@@ -1,0 +1,71 @@
+<section class="page-heading" aria-labelledby="page-title">
+  <div><p class="eyebrow">STUDENT DIRECTORY</p><h1 id="page-title">Students</h1><p class="page-description">Find students and manage their course enrollments.</p></div>
+  <p-button label="Add student" icon="pi pi-plus" (onClick)="openAddStudent()" />
+</section>
+
+<p-card styleClass="panel-card data-panel">
+  <div class="table-toolbar">
+    <div><h2>Student directory</h2><p>{{ students().length }} {{ students().length === 1 ? 'student' : 'students' }} in your directory</p></div>
+    <p-iconfield iconPosition="left" class="search-field">
+      <p-inputicon styleClass="pi pi-search" />
+      <label for="student-search" class="sr-only">Search by student name</label>
+      <input id="student-search" pInputText pSize="small" type="search" placeholder="Search by student name" [value]="searchTerm()" (input)="updateSearch($event)" />
+    </p-iconfield>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-state" role="status" aria-live="polite"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i>Loading students…</div>
+  } @else if (loadError()) {
+    <div class="table-empty"><i class="pi pi-exclamation-circle" aria-hidden="true"></i><strong>Student list unavailable</strong><span>Use the refresh action above to try again.</span></div>
+  } @else {
+    <p-table [value]="filteredStudents()" [rows]="8" [paginator]="filteredStudents().length > 8" [rowsPerPageOptions]="[8, 16, 32]" [rowHover]="true" dataKey="studentId" ariaLabel="Student directory">
+      <ng-template pTemplate="header"><tr><th scope="col" pSortableColumn="lastName">Student <p-sortIcon field="lastName" /></th><th scope="col">Enrollments</th><th scope="col" class="table-action-heading"><span class="sr-only">Actions</span></th></tr></ng-template>
+      <ng-template pTemplate="body" let-student>
+        <tr>
+          <th scope="row" data-label="Student"><div class="student-cell"><span class="student-avatar" aria-hidden="true">{{ student.firstName.charAt(0) }}{{ student.lastName.charAt(0) }}</span><strong>{{ studentName(student) }}</strong></div></th>
+          <td data-label="Enrollments"><p-tag [value]="enrollmentCountFor(student) + (enrollmentCountFor(student) === 1 ? ' enrollment' : ' enrollments')" severity="secondary" /></td>
+          <td data-label="Actions" class="table-action-cell"><p-button label="View profile" icon="pi pi-arrow-up-right" severity="secondary" [text]="true" (onClick)="openStudent(student)" /></td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage"><tr><td colspan="3"><div class="table-empty"><i class="pi pi-search" aria-hidden="true"></i><strong>{{ searchTerm() ? 'No students found' : 'No students yet' }}</strong><span>{{ searchTerm() ? 'Try another name or clear your search.' : 'Add a student to start building your directory.' }}</span></div></td></tr></ng-template>
+    </p-table>
+  }
+</p-card>
+
+<p-dialog header="Add a student" [visible]="studentDialogVisible()" (visibleChange)="studentDialogVisible.set($event)" (onHide)="restoreDialogFocus()" [modal]="true" [draggable]="false" [resizable]="false" [closeOnEscape]="true" [focusTrap]="true" [focusOnShow]="true" [style]="{ width: '30rem' }" [breakpoints]="{ '640px': 'calc(100vw - 2rem)' }" styleClass="gradebook-dialog">
+  <p class="dialog-description">Add a student to your directory. You can connect them to a course later.</p>
+  @if (studentSaveError()) {<p-message severity="error" icon="pi pi-exclamation-circle" styleClass="dialog-notice">{{ studentSaveError() }}</p-message>}
+  <form [formGroup]="studentForm" (ngSubmit)="createStudent()" class="dialog-form">
+    <div class="form-field"><label for="first-name">First name</label><input id="first-name" pInputText formControlName="firstName" autocomplete="given-name" maxlength="60" [attr.aria-invalid]="studentForm.controls.firstName.touched && studentForm.controls.firstName.invalid" [attr.aria-describedby]="studentForm.controls.firstName.touched && studentForm.controls.firstName.invalid ? 'first-name-error' : null" />@if (studentForm.controls.firstName.touched && studentForm.controls.firstName.invalid) {<small class="field-error" id="first-name-error">Enter a first name (up to 60 characters).</small>}</div>
+    <div class="form-field"><label for="last-name">Last name</label><input id="last-name" pInputText formControlName="lastName" autocomplete="family-name" maxlength="60" [attr.aria-invalid]="studentForm.controls.lastName.touched && studentForm.controls.lastName.invalid" [attr.aria-describedby]="studentForm.controls.lastName.touched && studentForm.controls.lastName.invalid ? 'last-name-error' : null" />@if (studentForm.controls.lastName.touched && studentForm.controls.lastName.invalid) {<small class="field-error" id="last-name-error">Enter a last name (up to 60 characters).</small>}</div>
+    <div class="dialog-actions"><p-button label="Cancel" severity="secondary" [text]="true" type="button" (onClick)="studentDialogVisible.set(false)" /><p-button label="Add student" icon="pi pi-plus" type="submit" [loading]="studentSaving()" /></div>
+  </form>
+</p-dialog>
+
+<p-dialog header="Student profile" [visible]="profileDialogVisible()" (visibleChange)="closeProfile()" (onHide)="restoreDialogFocus()" [modal]="true" [draggable]="false" [resizable]="false" [closeOnEscape]="true" [focusTrap]="true" [focusOnShow]="true" [style]="{ width: '42rem' }" [breakpoints]="{ '640px': 'calc(100vw - 2rem)' }" styleClass="gradebook-dialog">
+  @if (selectedStudent(); as student) {
+    <div class="profile-heading"><span class="student-avatar student-avatar--large" aria-hidden="true">{{ student.firstName.charAt(0) }}{{ student.lastName.charAt(0) }}</span><div><h2>{{ studentName(student) }}</h2><p>{{ studentEnrollmentRows().length }} {{ studentEnrollmentRows().length === 1 ? 'course enrollment' : 'course enrollments' }}</p></div></div>
+    <section class="enrollment-form-section" aria-labelledby="enrollment-heading">
+      <h3 id="enrollment-heading">Enroll in a course</h3>
+      @if (enrollmentError()) {<p-message severity="error" icon="pi pi-exclamation-circle" styleClass="dialog-notice">{{ enrollmentError() }}</p-message>}
+      @if (availableOfferings().length === 0) {
+        <p class="field-help">There are no additional course offerings available. <a routerLink="/courses" (click)="closeProfile()">Manage courses</a>.</p>
+      } @else {
+        <form [formGroup]="enrollmentForm" (ngSubmit)="enrollStudent()" class="enrollment-form">
+          <div class="form-field"><label id="student-offering-label" for="student-offering">Course offering</label><p-select inputId="student-offering" ariaLabelledBy="student-offering-label" formControlName="courseInstanceID" [options]="availableOfferings()" optionLabel="label" optionValue="courseInstanceID" placeholder="Select a course" appendTo="body" [fluid]="true" [invalid]="enrollmentForm.controls.courseInstanceID.touched && enrollmentForm.controls.courseInstanceID.invalid" />@if (enrollmentForm.controls.courseInstanceID.touched && enrollmentForm.controls.courseInstanceID.invalid) {<small class="field-error" id="student-offering-error">Select a course offering.</small>}</div>
+          <p-button label="Enroll student" icon="pi pi-user-plus" type="submit" [loading]="enrollmentSaving()" />
+        </form>
+      }
+    </section>
+    <div class="profile-records">
+      @if (studentEnrollmentRows().length === 0) {
+        <div class="table-empty"><i class="pi pi-book" aria-hidden="true"></i><strong>No course enrollments yet</strong><span>Enroll this student in a course offering to start tracking a grade.</span></div>
+      } @else {
+        <p-table [value]="studentEnrollmentRows()" [ariaLabel]="'Course enrollments for ' + studentName(student)">
+          <ng-template pTemplate="header"><tr><th scope="col">Course</th><th scope="col">Grade</th><th scope="col">Status</th></tr></ng-template>
+          <ng-template pTemplate="body" let-row><tr><th scope="row" data-label="Course">{{ store.offeringLabel(row.enrollment.courseInstanceID) }}</th><td data-label="Grade"><span class="grade-value">@if (row.enrollment.grade === null) {<span class="muted">—</span>} @else {{{ row.enrollment.grade }}<small> / 100</small>}</span></td><td data-label="Status"><app-grade-status-tag [grade]="row.enrollment.grade" /></td></tr></ng-template>
+        </p-table>
+      }
+    </div>
+  }
+</p-dialog>

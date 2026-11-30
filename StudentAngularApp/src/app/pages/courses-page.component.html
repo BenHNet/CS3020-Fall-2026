@@ -1,0 +1,75 @@
+<section class="page-heading" aria-labelledby="page-title">
+  <div><p class="eyebrow">COURSE SETUP</p><h1 id="page-title">Courses</h1><p class="page-description">Manage your course catalog and schedule offerings by term.</p></div>
+  <div class="heading-actions"><p-button label="Add course" icon="pi pi-plus" severity="secondary" [outlined]="true" (onClick)="openCourseDialog()" /><p-button label="Schedule offering" icon="pi pi-calendar-plus" (onClick)="openOfferingDialog()" [disabled]="availableCourses().length === 0" /></div>
+</section>
+
+<div class="courses-grid">
+  <p-card styleClass="panel-card data-panel">
+    <div class="panel-header"><div><h2>Course catalog</h2><p>{{ store.courses().length }} {{ store.courses().length === 1 ? 'course' : 'courses' }}</p></div></div>
+    @if (store.loading()) {
+      <div class="loading-state" role="status" aria-live="polite"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i>Loading courses…</div>
+    } @else if (store.courses().length === 0) {
+      <div class="table-empty"><i class="pi pi-book" aria-hidden="true"></i><strong>No courses yet</strong><span>Add a course before scheduling an offering or enrolling a student.</span></div>
+    } @else {
+      <p-table [value]="courseRows()" dataKey="courseID" sortField="title" [sortOrder]="1" [rowHover]="true" ariaLabel="Courses">
+        <ng-template #header>
+          <tr>
+            <th scope="col" pSortableColumn="title">Course <p-sortIcon field="title" /></th>
+            <th scope="col" pSortableColumn="offeringCount" class="count-column">Offerings <p-sortIcon field="offeringCount" /></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-course>
+          <tr>
+            <th scope="row" data-label="Course"><div class="course-cell"><a class="course-detail-link" [routerLink]="['/courses', course.courseID]">{{ course.title }}</a><span>{{ course.description }}</span></div></th>
+            <td data-label="Offerings" class="count-column"><p-tag [value]="course.offeringCount + (course.offeringCount === 1 ? ' offering' : ' offerings')" severity="secondary" /></td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  </p-card>
+
+  <p-card styleClass="panel-card data-panel">
+    <div class="panel-header"><div><h2>Scheduled offerings</h2><p>A course offering is a specific term and year of a course.</p></div></div>
+    @if (store.loading()) {
+      <div class="loading-state" role="status" aria-live="polite"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i>Loading offerings…</div>
+    } @else if (store.courseInstances().length === 0) {
+      <div class="table-empty"><i class="pi pi-calendar" aria-hidden="true"></i><strong>No offerings scheduled</strong><span>Schedule a course offering to enroll students and enter grades.</span></div>
+    } @else {
+      <p-table [value]="offerings()" dataKey="courseInstanceID" sortField="termSortKey" [sortOrder]="-1" [rowHover]="true" ariaLabel="Scheduled course offerings">
+        <ng-template #header>
+          <tr>
+            <th scope="col" pSortableColumn="courseTitle">Course <p-sortIcon field="courseTitle" /></th>
+            <th scope="col" pSortableColumn="termSortKey">Term <p-sortIcon field="termSortKey" /></th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-offering>
+          <tr>
+            <th scope="row" data-label="Course"><a class="course-detail-link" [routerLink]="['/courses', offering.courseID]">{{ offering.courseTitle }}</a></th>
+            <td data-label="Term"><p-tag [value]="offering.courseTerm + ' ' + offering.courseYear" severity="secondary" /></td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
+  </p-card>
+</div>
+
+<p-dialog header="Add a course" [visible]="courseDialogVisible()" (visibleChange)="courseDialogVisible.set($event)" (onHide)="restoreDialogFocus()" [modal]="true" [draggable]="false" [resizable]="false" [closeOnEscape]="true" [focusTrap]="true" [focusOnShow]="true" [style]="{ width: '30rem' }" [breakpoints]="{ '640px': 'calc(100vw - 2rem)' }" styleClass="gradebook-dialog">
+  <p class="dialog-description">Create a reusable course before scheduling it for a term.</p>
+  @if (saveError()) {<p-message severity="error" icon="pi pi-exclamation-circle" styleClass="dialog-notice">{{ saveError() }}</p-message>}
+  <form [formGroup]="courseForm" (ngSubmit)="createCourse()" class="dialog-form">
+    <div class="form-field"><label for="course-title">Course title</label><input id="course-title" pInputText formControlName="title" maxlength="100" autocomplete="off" [attr.aria-invalid]="courseForm.controls.title.touched && courseForm.controls.title.invalid" [attr.aria-describedby]="courseForm.controls.title.touched && courseForm.controls.title.invalid ? 'course-title-error' : null" />@if (courseForm.controls.title.touched && courseForm.controls.title.invalid) {<small class="field-error" id="course-title-error">Enter a course title (up to 100 characters).</small>}</div>
+    <div class="form-field"><label for="course-description">Description</label><textarea id="course-description" pTextarea formControlName="description" rows="3" maxlength="500" [attr.aria-invalid]="courseForm.controls.description.touched && courseForm.controls.description.invalid" [attr.aria-describedby]="courseForm.controls.description.touched && courseForm.controls.description.invalid ? 'course-description-error' : null"></textarea>@if (courseForm.controls.description.touched && courseForm.controls.description.invalid) {<small class="field-error" id="course-description-error">Enter a course description (up to 500 characters).</small>}</div>
+    <div class="dialog-actions"><p-button label="Cancel" severity="secondary" [text]="true" type="button" (onClick)="courseDialogVisible.set(false)" /><p-button label="Save course" icon="pi pi-check" type="submit" [loading]="saving()" /></div>
+  </form>
+</p-dialog>
+
+<p-dialog header="Schedule an offering" [visible]="offeringDialogVisible()" (visibleChange)="offeringDialogVisible.set($event)" (onHide)="restoreDialogFocus()" [modal]="true" [draggable]="false" [resizable]="false" [closeOnEscape]="true" [focusTrap]="true" [focusOnShow]="true" [style]="{ width: '30rem' }" [breakpoints]="{ '640px': 'calc(100vw - 2rem)' }" styleClass="gradebook-dialog">
+  <p class="dialog-description">Choose a course and the term in which it will be taught.</p>
+  @if (saveError()) {<p-message severity="error" icon="pi pi-exclamation-circle" styleClass="dialog-notice">{{ saveError() }}</p-message>}
+  <form [formGroup]="offeringForm" (ngSubmit)="createOffering()" class="dialog-form">
+    <div class="form-field"><label id="offering-course-label" for="offering-course">Course</label><p-select inputId="offering-course" ariaLabelledBy="offering-course-label" formControlName="courseID" [options]="availableCourses()" optionLabel="title" optionValue="courseID" placeholder="Select a course" appendTo="body" [fluid]="true" [invalid]="offeringForm.controls.courseID.touched && offeringForm.controls.courseID.invalid" />@if (offeringForm.controls.courseID.touched && offeringForm.controls.courseID.invalid) {<small class="field-error" id="offering-course-error">Select a course.</small>}</div>
+    <div class="form-field"><span class="field-label" id="offering-term-label">Term</span><p-selectbutton formControlName="courseTerm" [options]="terms" [allowEmpty]="false" ariaLabelledBy="offering-term-label" [fluid]="true" /></div>
+    <div class="form-field"><label id="offering-year-label" for="offering-year">Year</label><p-inputnumber inputId="offering-year" ariaLabelledBy="offering-year-label" formControlName="courseYear" [useGrouping]="false" [min]="1900" [max]="2200" [fluid]="true" [ariaDescribedBy]="offeringForm.controls.courseYear.touched && offeringForm.controls.courseYear.invalid ? 'offering-year-error' : ''" [invalid]="offeringForm.controls.courseYear.touched && offeringForm.controls.courseYear.invalid" />@if (offeringForm.controls.courseYear.touched && offeringForm.controls.courseYear.invalid) {<small class="field-error" id="offering-year-error">Enter a year between 1900 and 2200.</small>}</div>
+    <div class="dialog-actions"><p-button label="Cancel" severity="secondary" [text]="true" type="button" (onClick)="offeringDialogVisible.set(false)" /><p-button label="Schedule offering" icon="pi pi-calendar-plus" type="submit" [loading]="saving()" /></div>
+  </form>
+</p-dialog>

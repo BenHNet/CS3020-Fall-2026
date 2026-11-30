@@ -1,6 +1,6 @@
 ﻿namespace StudentGradebookLibrary.Models
 {
-    public enum  Semester
+    public enum Semester
     {
         Spring,
         Summer,

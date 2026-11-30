@@ -1,0 +1,92 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="gradebook-layout" [class.gradebook-layout--collapsed]="!isMobile() && !desktopNavExpanded()">
+  <aside class="app-sidebar" aria-label="Gradebook navigation">
+    <ng-container [ngTemplateOutlet]="navigation" />
+  </aside>
+
+  @if (isMobile()) {
+    <p-drawer [(visible)]="mobileNavOpen" position="left" [modal]="true" [dismissible]="true" [closeOnEscape]="true" [closable]="false" styleClass="gradebook-mobile-drawer" [style]="{ width: 'min(18rem, 85vw)' }">
+      <ng-template #headless>
+        <ng-container [ngTemplateOutlet]="navigation" />
+      </ng-template>
+    </p-drawer>
+  }
+
+  <div class="app-main">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button pButton id="navigation-toggle" type="button" severity="secondary" [text]="true" [attr.aria-expanded]="isMobile() ? mobileNavOpen() : desktopNavExpanded()" [attr.aria-controls]="isMobile() ? null : 'gradebook-navigation'" [attr.aria-label]="navigationToggleLabel()" (click)="toggleNavigation()">
+          <i class="pi pi-sidebar" pButtonIcon aria-hidden="true"></i>
+        </button>
+        <span class="topbar-title">Student Gradebook</span>
+        <div class="topbar-actions">
+          <span class="workspace-label"><span class="workspace-indicator" aria-hidden="true"></span>Teacher workspace</span>
+          <button pButton type="button" severity="secondary" [text]="true" aria-label="Dark mode" [attr.aria-pressed]="theme.isDark()" (click)="theme.toggle()"><i [class]="theme.isDark() ? 'pi pi-sun' : 'pi pi-moon'" pButtonIcon></i></button>
+          <app-theme-configurator />
+          <p-button icon="pi pi-refresh" severity="secondary" [outlined]="true" ariaLabel="Refresh gradebook data" [loading]="store.loading()" (onClick)="refresh()" />
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content" tabindex="-1">
+      @if (store.loadError()) {
+        <p-message severity="error" icon="pi pi-exclamation-circle" styleClass="app-notice">
+          <span class="notice-text">{{ store.loadError() }}</span>
+          <p-button label="Try again" size="small" severity="danger" [text]="true" (onClick)="refresh()" />
+        </p-message>
+      }
+      @if (store.enrollmentWarning()) {
+        <p-message severity="warn" icon="pi pi-exclamation-triangle" styleClass="app-notice">{{ store.enrollmentWarning() }}</p-message>
+      }
+      @if (store.successMessage()) {
+        <p-message severity="success" icon="pi pi-check-circle" styleClass="app-notice" [attr.role]="'status'">{{ store.successMessage() }}</p-message>
+      }
+      <router-outlet />
+      <footer class="page-footer"><span>Student Gradebook</span></footer>
+    </main>
+  </div>
+</div>
+
+<ng-template #navigation>
+  <div class="sidebar-panel">
+    <header class="sidebar-header">
+      <a class="brand-menu-link" routerLink="/" aria-label="Gradebook home" (click)="closeNavigationOnMobile()">
+        <span class="brand-mark"><i class="pi pi-book" aria-hidden="true"></i></span>
+        <span class="brand-copy"><strong>Gradebook</strong><small>Student progress</small></span>
+      </a>
+      @if (isMobile()) {
+        <button pButton type="button" severity="secondary" [text]="true" aria-label="Close navigation" (click)="closeNavigationOnMobile()"><i class="pi pi-times" pButtonIcon aria-hidden="true"></i></button>
+      }
+    </header>
+    <nav class="sidebar-nav" aria-label="Main">
+      <p class="sidebar-group-label">Workspace</p>
+      <ul class="sidebar-menu">
+        <li>
+          <a class="sidebar-menu-button" routerLink="/" routerLinkActive="sidebar-menu-button--active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" aria-label="Home" title="Home" (click)="closeNavigationOnMobile()">
+            <i class="pi pi-home" aria-hidden="true"></i><span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-menu-button" routerLink="/analytics" routerLinkActive="sidebar-menu-button--active" ariaCurrentWhenActive="page" aria-label="Analytics" title="Analytics" (click)="closeNavigationOnMobile()">
+            <i class="pi pi-chart-line" aria-hidden="true"></i><span>Analytics</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-menu-button" routerLink="/gradebook" routerLinkActive="sidebar-menu-button--active" ariaCurrentWhenActive="page" aria-label="Gradebook" title="Gradebook" (click)="closeNavigationOnMobile()">
+            <i class="pi pi-pencil" aria-hidden="true"></i><span>Gradebook</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-menu-button" routerLink="/students" routerLinkActive="sidebar-menu-button--active" ariaCurrentWhenActive="page" aria-label="Students" title="Students" (click)="closeNavigationOnMobile()">
+            <i class="pi pi-users" aria-hidden="true"></i><span>Students</span>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-menu-button" routerLink="/courses" routerLinkActive="sidebar-menu-button--active" ariaCurrentWhenActive="page" aria-label="Courses" title="Courses" (click)="closeNavigationOnMobile()">
+            <i class="pi pi-book" aria-hidden="true"></i><span>Courses</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</ng-template>

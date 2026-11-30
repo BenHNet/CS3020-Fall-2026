@@ -8,9 +8,8 @@
         "DebugTarget": "https"
       },
       {
-        "Path": "StudentGradebookAngular\\StudentGradebookAngular.esproj",
-        "Action": "Start",
-        "DebugTarget": "localhost (Edge)"
+        "Path": "StudentAngularApp\\StudentAngularApp.esproj",
+        "Action": "Start"
       }
     ]
   }

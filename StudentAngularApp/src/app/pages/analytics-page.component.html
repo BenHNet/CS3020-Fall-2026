@@ -1,0 +1,53 @@
+<section class="page-heading" aria-labelledby="page-title">
+  <div><p class="eyebrow">INSIGHTS</p><h1 id="page-title">Analytics</h1><p class="page-description">Review course performance and enrollment outcomes. Grades are read-only here.</p></div>
+  <p-button label="Go to Gradebook" icon="pi pi-pencil" routerLink="/gradebook" />
+</section>
+
+<section class="metrics-grid" aria-label="Overall grade analytics">
+  <app-metric-card label="Enrollments" icon="pi pi-users" caption="Across all course offerings" [value]="store.loading() ? '—' : totalEnrollments().toString()" />
+  <app-metric-card label="Graded" icon="pi pi-check-circle" caption="Enrollments with a grade recorded" [value]="store.loading() ? '—' : gradedCount().toString()" />
+  <app-metric-card label="Overall average" icon="pi pi-chart-line" caption="Across graded enrollments" [value]="store.loading() || overallAverage() === null ? '—' : overallAverage() + '%'" />
+  <app-metric-card label="Course offerings" icon="pi pi-book" caption="Scheduled terms" [value]="store.loading() ? '—' : store.courseInstances().length.toString()" />
+</section>
+
+<p-card styleClass="panel-card data-panel">
+  <div class="panel-header"><div><h2>Performance by offering</h2><p>Compare enrollment, average grades, and pass rates across terms.</p></div></div>
+  @if (store.loading()) {
+    <div class="loading-state" role="status" aria-live="polite"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i>Loading analytics…</div>
+  } @else if (store.loadError()) {
+    <div class="table-empty"><i class="pi pi-exclamation-circle" aria-hidden="true"></i><strong>Analytics unavailable</strong><span>Use the refresh action above to try again.</span></div>
+  } @else if (offeringStats().length === 0) {
+    <div class="table-empty"><i class="pi pi-chart-bar" aria-hidden="true"></i><strong>No analytics yet</strong><span>Schedule a course offering and enroll students to see its results.</span></div>
+  } @else {
+    <p-table [value]="offeringStats()" dataKey="courseInstanceID" sortField="termSortKey" [sortOrder]="-1" [rowHover]="true" ariaLabel="Course offering analytics">
+      <ng-template #header>
+        <tr>
+          <th scope="col" pSortableColumn="courseTitle">Course <p-sortIcon field="courseTitle" /></th>
+          <th scope="col" pSortableColumn="termSortKey">Term <p-sortIcon field="termSortKey" /></th>
+          <th scope="col" pSortableColumn="enrolled" class="stat-column">Enrolled <p-sortIcon field="enrolled" /></th>
+          <th scope="col" pSortableColumn="averageSortKey" class="stat-column">Average <p-sortIcon field="averageSortKey" /></th>
+          <th scope="col" pSortableColumn="passRateSortKey" class="pass-rate-column">Pass rate <p-sortIcon field="passRateSortKey" /></th>
+          <th scope="col">Results</th>
+          <th scope="col" class="table-action-heading"><span class="sr-only">Actions</span></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-stat>
+        <tr>
+          <th scope="row" data-label="Course">{{ stat.courseTitle }}</th>
+          <td data-label="Term">{{ stat.termLabel }}</td>
+          <td data-label="Enrolled" class="stat-column">{{ stat.enrolled }}</td>
+          <td data-label="Average" class="stat-column">{{ stat.average === null ? '—' : stat.average + '%' }}</td>
+          <td data-label="Pass rate" class="pass-rate-column">
+            @if (stat.passRate === null) {
+              <span class="muted-text">No grades</span>
+            } @else {
+              <div class="pass-rate"><p-progressbar [value]="stat.passRate" [showValue]="false" aria-hidden="true" /><span>{{ stat.passRate }}%</span></div>
+            }
+          </td>
+          <td data-label="Results"><div class="result-tags"><p-tag [value]="stat.passing + ' passing'" severity="success" />@if (stat.failing) {<p-tag [value]="stat.failing + ' failing'" severity="danger" />}@if (stat.ungraded) {<p-tag [value]="stat.ungraded + ' ungraded'" severity="warn" />}</div></td>
+          <td data-label="Actions" class="table-action-cell"><p-button label="View course" size="small" severity="secondary" [text]="true" [routerLink]="['/courses', stat.courseID]" /></td>
+        </tr>
+      </ng-template>
+    </p-table>
+  }
+</p-card>
