@@ -18,8 +18,8 @@
   <app-metric-card label="Course offerings" icon="pi pi-calendar" caption="Scheduled terms" [value]="metricValue(store.courseInstances().length)" [tag]="coursesTag()" />
 </section>
 
-<section class="overview-grid">
-  <p-card styleClass="panel-card data-panel">
+<section class="overview-grid" aria-label="Gradebook overview">
+  <p-card styleClass="panel-card dashboard-card dashboard-card--attention data-panel">
     <div class="panel-header">
       <div><h2>Needs attention</h2><p>Enrollments that are ungraded or below {{ passingGrade }}.</p></div>
       @if (!store.loading() && attentionRows().length > 0) {
@@ -46,14 +46,14 @@
       </p-table>
       <div class="panel-footer">
         <span>Showing {{ attentionPreview().length }} of {{ attentionRows().length }}</span>
-        <p-button label="Review in gradebook" icon="pi pi-arrow-right" iconPos="right" size="small" severity="secondary" [text]="true" routerLink="/gradebook" />
+        <p-button label="Review in gradebook" icon="pi pi-arrow-right" iconPos="right" size="small" severity="secondary" [text]="true" routerLink="/gradebook" [queryParams]="{ status: 'attention' }" />
       </div>
     }
   </p-card>
 
-  <div class="overview-side">
-    <p-card styleClass="panel-card">
-      <div class="panel-header"><div><h2>Grade status</h2><p>Share of enrollments by status.</p></div></div>
+  <p-card styleClass="panel-card dashboard-card dashboard-card--grade-status">
+    <div class="panel-header"><div><h2>Grade status</h2><p>Share of enrollments by status.</p></div></div>
+    <div class="dashboard-card-content">
       <p class="distribution-total">{{ metricValue(store.gradeRows().length) }} <span>enrollments</span></p>
       <p-metergroup [value]="distribution()" aria-label="Grade status distribution">
         <ng-template #label>
@@ -64,10 +64,12 @@
           </ul>
         </ng-template>
       </p-metergroup>
-    </p-card>
+    </div>
+  </p-card>
 
-    <p-card styleClass="panel-card">
-      <div class="panel-header"><div><h2>Quick links</h2><p>Move between insights and your day-to-day work.</p></div></div>
+  <p-card styleClass="panel-card dashboard-card dashboard-card--quick-links">
+    <div class="panel-header"><div><h2>Quick links</h2><p>Move between insights and your day-to-day work.</p></div></div>
+    <div class="dashboard-card-content dashboard-quick-links">
       <a class="action-link" routerLink="/students">
         <span class="action-link-icon"><i class="pi pi-users" aria-hidden="true"></i></span>
         <span class="action-link-copy"><strong>Browse students</strong><small>Search the student directory and open a profile.</small></span>
@@ -91,6 +93,32 @@
       @if (!store.loading() && store.students().length === 0 && !store.loadError()) {
         <div class="inline-empty"><i class="pi pi-info-circle" aria-hidden="true"></i><span>Your directory is ready. Add a student to get started.</span></div>
       }
-    </p-card>
-  </div>
+    </div>
+  </p-card>
+
+  <p-card styleClass="panel-card dashboard-card dashboard-card--available-courses">
+    <div class="panel-header"><div><h2>Available courses</h2><p>{{ store.courseInstances().length }} scheduled {{ store.courseInstances().length === 1 ? 'offering' : 'offerings' }}</p></div></div>
+    <div class="dashboard-card-content">
+      <div class="course-term-filters" role="group" aria-label="Filter scheduled courses by term">
+        @for (term of availableCourseTerms; track term) {
+          <button type="button" class="course-term-filter" [class.course-term-filter--active]="selectedCourseTerm() === term" [attr.aria-pressed]="selectedCourseTerm() === term" (click)="selectedCourseTerm.set(term)">{{ term }}</button>
+        }
+      </div>
+      @if (store.loading()) {
+        <div class="loading-state" role="status" aria-live="polite"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i>Loading courses…</div>
+      } @else if (filteredOfferings().length === 0) {
+        <div class="table-empty"><i class="pi pi-book" aria-hidden="true"></i><strong>{{ store.courseInstances().length === 0 ? 'No offerings scheduled' : 'No courses for this term' }}</strong><span>{{ store.courseInstances().length === 0 ? 'Schedule a course offering to make it available here.' : 'Choose another term to see its scheduled courses.' }}</span></div>
+      } @else {
+        <ul class="available-course-list">
+          @for (offering of filteredOfferings(); track offering.courseInstanceID) {
+            <li><a class="available-course-link" [routerLink]="['/courses', offering.courseID]"><span><strong>{{ offering.courseTitle }}</strong><small>{{ offering.courseTerm }} {{ offering.courseYear }}</small></span><i class="pi pi-arrow-right" aria-hidden="true"></i></a></li>
+          }
+        </ul>
+      }
+    </div>
+    <div class="panel-footer">
+      <span>{{ filteredOfferings().length }} {{ filteredOfferings().length === 1 ? 'offering' : 'offerings' }} shown</span>
+      <p-button label="Manage courses" icon="pi pi-arrow-right" iconPos="right" size="small" severity="secondary" [text]="true" routerLink="/courses" />
+    </div>
+  </p-card>
 </section>

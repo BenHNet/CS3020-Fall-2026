@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
@@ -7,6 +7,7 @@ import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { GradeStatusTag } from '../components/grade-status-tag.component';
 import { MetricCard } from '../components/metric-card.component';
+import { CourseTerm } from '../gradebook-api.service';
 import { countByStatus, GRADE_STATUS_LABELS, GradeStatus, gradeStatus, PASSING_GRADE } from '../grade-status';
 import { GradebookStore } from '../gradebook-store.service';
 
@@ -26,6 +27,19 @@ const STATUS_METER_COLORS: Readonly<Record<GradeStatus, string>> = {
 export class DashboardPage {
   readonly store = inject(GradebookStore);
   readonly passingGrade = PASSING_GRADE;
+  readonly availableCourseTerms: readonly ('All' | CourseTerm)[] = ['All', 'Spring', 'Summer', 'Fall'];
+  readonly selectedCourseTerm = signal<'All' | CourseTerm>('All');
+
+  readonly filteredOfferings = computed(() => {
+    const selectedTerm = this.selectedCourseTerm();
+    return this.store.courseInstances()
+      .filter((offering) => selectedTerm === 'All' || offering.courseTerm === selectedTerm)
+      .map((offering) => ({
+        ...offering,
+        courseTitle: this.store.courses().find((course) => course.courseID === offering.courseID)?.title ?? 'Course details unavailable',
+      }))
+      .sort((left, right) => right.courseYear - left.courseYear || left.courseTerm.localeCompare(right.courseTerm));
+  });
 
   readonly statusCounts = computed(() =>
     countByStatus(this.store.gradeRows().map(({ enrollment }) => enrollment.grade))

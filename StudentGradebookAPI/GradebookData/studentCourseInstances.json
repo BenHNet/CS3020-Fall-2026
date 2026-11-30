@@ -142,5 +142,11 @@
     "StudentID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88b03",
     "CourseInstanceID": "e39a14c8-e3eb-4a23-9193-81a32e6be8c4",
     "Grade": null
+  },
+  {
+    "StudentCourseInstanceID": "3dd123a7-6dc5-49c0-ab8d-277b58060666",
+    "StudentID": "1c6e51e4-60f4-4aa3-949a-a679cb62d793",
+    "CourseInstanceID": "c0d3a9c1-3ed4-4a80-8c68-4f0ea8b88d01",
+    "Grade": 98
   }
 ]

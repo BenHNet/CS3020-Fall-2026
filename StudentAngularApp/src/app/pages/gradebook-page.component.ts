@@ -17,7 +17,7 @@ import { GradeStatusTag } from '../components/grade-status-tag.component';
 import { countByStatus, GRADE_STATUS_LABELS, GradeStatus, gradeStatus } from '../grade-status';
 import { GradebookRow, GradebookStore } from '../gradebook-store.service';
 
-type StatusFilter = 'all' | GradeStatus;
+type StatusFilter = 'all' | 'attention' | GradeStatus;
 
 interface StatusFilterOption {
   label: string;
@@ -82,7 +82,10 @@ export class GradebookPage {
   private readonly courseFilter = toSignal(this.courseFilterControl.valueChanges, {
     initialValue: this.courseFilterControl.value,
   });
-  readonly statusFilterControl = new FormControl<StatusFilter>('all', { nonNullable: true });
+  readonly statusFilterControl = new FormControl<StatusFilter>(
+    this.route.snapshot.queryParamMap.get('status') === 'attention' ? 'attention' : 'all',
+    { nonNullable: true }
+  );
   private readonly statusFilter = toSignal(this.statusFilterControl.valueChanges, {
     initialValue: this.statusFilterControl.value,
   });
@@ -137,6 +140,7 @@ export class GradebookPage {
     const counts = countByStatus(this.courseRecords().map(({ grade }) => grade));
     return [
       { label: `All (${this.courseRecords().length})`, value: 'all' },
+      { label: `Needs attention (${counts.failing + counts.ungraded})`, value: 'attention' },
       { label: `Ungraded (${counts.ungraded})`, value: 'ungraded' },
       { label: `Passing (${counts.passing})`, value: 'passing' },
       { label: `Failing (${counts.failing})`, value: 'failing' },
@@ -148,7 +152,8 @@ export class GradebookPage {
     const status = this.statusFilter();
     return this.courseRecords().filter(
       (record) =>
-        (status === 'all' || record.status === status) &&
+        (status === 'all' ||
+          (status === 'attention' ? record.status !== 'passing' : record.status === status)) &&
         `${record.studentName} ${record.courseLabel}`.toLocaleLowerCase().includes(query)
     );
   });

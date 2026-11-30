@@ -9,7 +9,8 @@
       },
       {
         "Path": "StudentAngularApp\\StudentAngularApp.esproj",
-        "Action": "Start"
+        "Action": "Start",
+        "DebugTarget": "localhost (Edge)"
       }
     ]
   }
