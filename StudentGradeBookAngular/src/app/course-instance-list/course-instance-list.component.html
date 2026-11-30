@@ -1,0 +1,31 @@
+<h2>Course Instances</h2>
+
+<p *ngIf="loading">Loading course instances...</p>
+
+<p *ngIf="errorMessage" class="error">
+  {{ errorMessage }}
+</p>
+
+<table *ngIf="!loading && !errorMessage && courseInstances.length > 0">
+  <thead>
+    <tr>
+      <th>Course Instance ID</th>
+      <th>Course ID</th>
+      <th>Term</th>
+      <th>Year</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let instance of courseInstances">
+      <td>{{ instance.courseInstanceID }}</td>
+      <td>{{ instance.courseID }}</td>
+      <td>{{ instance.courseTerm }}</td>
+      <td>{{ instance.courseYear }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="!loading && !errorMessage && courseInstances.length === 0">
+  No course instances found.
+</p>
