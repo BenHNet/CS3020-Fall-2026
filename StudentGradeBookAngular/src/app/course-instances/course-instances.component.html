@@ -1,0 +1,31 @@
+<div class="container">
+  <h1>Course Instances</h1>
+
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="!errorMessage && courseInstances.length === 0">
+    No course instances found.
+  </p>
+
+  <table *ngIf="courseInstances.length > 0">
+    <thead>
+      <tr>
+        <th>Course Instance ID</th>
+        <th>Course ID</th>
+        <th>Semester</th>
+        <th>Year</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let instance of courseInstances">
+        <td>{{ instance.courseInstanceID }}</td>
+        <td>{{ instance.courseID }}</td>
+        <td>{{ instance.courseTerm }}</td>
+        <td>{{ instance.courseYear }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

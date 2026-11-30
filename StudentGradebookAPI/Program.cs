@@ -7,6 +7,17 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllers();
 
+//Added over break
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngular", policy =>
+    {
+        policy.WithOrigins("http://127.0.0.1:62423")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
 // Singleton because the managers can be reused by all the different controller
 builder.Services.AddSingleton<IRepo, JsonRepo>();
 builder.Services.AddSingleton<ICourseInstanceManager, CourseInstanceManager>();
@@ -46,6 +57,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+//Also added over break
+app.UseCors("AllowAngular");
 
 app.UseAuthorization();
 
