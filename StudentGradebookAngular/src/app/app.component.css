@@ -1,0 +1,26 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #1f3a5f;
+  color: #fff;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.app-header a {
+  color: #cfe0f5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.app-header a.active {
+  color: #fff;
+  border-bottom: 2px solid #fff;
+}

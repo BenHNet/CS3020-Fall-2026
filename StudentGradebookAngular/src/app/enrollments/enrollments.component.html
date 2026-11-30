@@ -1,0 +1,86 @@
+<section class="enrollments">
+  <h2>Student Course Instances</h2>
+  <p class="intro">Pick a student to see their courses, or a course instance to see who is enrolled.</p>
+
+  @if (loadingLists) {
+    <p class="status">Loading students and courses...</p>
+  } @else if (listsFailed) {
+    <p class="status error">
+      Could not reach the Gradebook API. Make sure the StudentGradebookAPI project is running, then refresh this page.
+    </p>
+  } @else {
+    <!-- Controls: what to look up by, and which one -->
+    <div class="controls">
+      <label>
+        View by
+        <select [(ngModel)]="viewBy" (ngModelChange)="onViewByChange()">
+          <option value="student">Student</option>
+          <option value="course">Course instance</option>
+        </select>
+      </label>
+
+      <label>
+        {{ viewBy === 'student' ? 'Student' : 'Course instance' }}
+        <select [(ngModel)]="selectedId" (ngModelChange)="loadEnrollments()">
+          <option value="">-- Select --</option>
+          @if (viewBy === 'student') {
+            @for (student of students; track student.studentId) {
+              <option [value]="student.studentId">{{ student.lastName }}, {{ student.firstName }}</option>
+            }
+          } @else {
+            @for (instance of courseInstances; track instance.courseInstanceID) {
+              <option [value]="instance.courseInstanceID">{{ courseInstanceLabel(instance.courseInstanceID) }}</option>
+            }
+          }
+        </select>
+      </label>
+    </div>
+
+    <!-- Tell the user when there is nothing to pick from -->
+    @if (viewBy === 'student' && students.length === 0) {
+      <p class="status">There are no students yet. Add one through the API first.</p>
+    }
+    @if (viewBy === 'course' && courseInstances.length === 0) {
+      <p class="status">There are no course instances yet. Add one through the API first.</p>
+    }
+  }
+
+  @if (errorMessage) {
+    <p class="status error">{{ errorMessage }}</p>
+  }
+
+  @if (loadingEnrollments) {
+    <p class="status">Loading enrollments...</p>
+  }
+
+  <!-- Results -->
+  @if (selectedId && !loadingEnrollments && !errorMessage) {
+    @if (enrollments.length === 0) {
+      <p class="status">No enrollments found.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Course instance</th>
+            <th class="number">Grade</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (enrollment of enrollments; track enrollment.studentCourseInstanceID) {
+            <tr>
+              <td>{{ studentName(enrollment.studentID) }}</td>
+              <td>{{ courseInstanceLabel(enrollment.courseInstanceID) }}</td>
+              <td class="number">{{ enrollment.grade | number: '1.0-1' }}</td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">{{ enrollments.length }} enrollment{{ enrollments.length === 1 ? '' : 's' }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    }
+  }
+</section>
