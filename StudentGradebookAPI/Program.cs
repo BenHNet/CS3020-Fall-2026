@@ -6,6 +6,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllers();
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AngularDev", policy =>
+        policy.WithOrigins("http://127.0.0.1:62423", "http://localhost:62423")
+            .AllowAnyHeader()
+            .AllowAnyMethod());
+});
 
 // Singleton because the managers can be reused by all the different controller
 builder.Services.AddSingleton<IRepo, JsonRepo>();
@@ -39,6 +46,8 @@ var app = builder.Build();
 app.UseSerilogRequestLogging();
 
 // Configure the HTTP request pipeline.
+app.UseCors("AngularDev");
+
 if (app.Environment.IsDevelopment())
 {
     app.UseOpenApi();
