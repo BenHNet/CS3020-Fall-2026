@@ -1,12 +1,18 @@
 import { TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        RouterModule.forRoot([])
+        RouterModule.forRoot([]),
+        MatToolbarModule,
+        MatIconModule,
+        MatButtonModule
       ],
       declarations: [
         AppComponent
@@ -26,10 +32,11 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('StudentGradebookAngular');
   });
 
-  it('should render title', () => {
+  it('should render the toolbar with a link to Enrollments', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, StudentGradebookAngular');
+    expect(compiled.querySelector('.brand')?.textContent).toContain('Student Gradebook');
+    expect(compiled.querySelector('a[routerLink="/enrollments"]')?.textContent).toContain('Enrollments');
   });
 });
