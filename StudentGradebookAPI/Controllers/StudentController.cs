@@ -37,7 +37,7 @@ namespace StudentGradebookAPI.Controllers
 
         // Creates a new student from the request body
         [HttpPost]
-        public ActionResult<IStudent> Post([FromBody] IStudent newStudent)
+        public ActionResult<IStudent> Post([FromBody] Student newStudent)
         {
             // Checks that the required info was sent
             if (string.IsNullOrWhiteSpace(newStudent.FirstName) ||
