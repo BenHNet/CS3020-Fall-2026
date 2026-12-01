@@ -1,0 +1,29 @@
+<main class="courses">
+  <h1>Courses</h1>
+
+  @if (status === 'loading') {
+    <p role="status">Loading courses…</p>
+  } @else if (status === 'error') {
+    <p role="alert">Couldn’t load courses. Check that the gradebook API is running.</p>
+    <button type="button" (click)="loadCourses()">Try again</button>
+  } @else if (courses.length === 0) {
+    <p role="status">There are no courses in the gradebook yet.</p>
+  } @else {
+    <table aria-label="Courses">
+      <thead>
+        <tr>
+          <th scope="col">Course title</th>
+          <th scope="col">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (course of courses; track course.courseID) {
+          <tr>
+            <th scope="row">{{ course.title || 'Untitled course' }}</th>
+            <td>{{ course.description || 'No description provided.' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</main>
