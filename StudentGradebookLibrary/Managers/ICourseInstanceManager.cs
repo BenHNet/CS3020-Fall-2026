@@ -8,10 +8,10 @@ namespace StudentGradebookLibrary.Managers
 {
     public interface ICourseInstanceManager
     {
-        CourseInstance Create(Guid courseId, Semester semester, int year);
-        List<CourseInstance> GetList();
-        CourseInstance? Get(Guid courseInstanceId);
-        void Update(Guid courseInstanceID, Semester semester, int year);
-        bool Delete(Guid courseInstanceId);
+        void Create(ICourseInstance CourseInstance);
+        List<ICourseInstance> GetAll();
+        ICourseInstance Get(Guid courseInstanceId);
+        void Update(ICourseInstance CourseInstance);
+        void Delete(Guid CourseInstanceId);
     }
 }

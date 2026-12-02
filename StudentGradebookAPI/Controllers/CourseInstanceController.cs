@@ -1,8 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using StudentGradebookLibrary.Managers;
 using StudentGradebookLibrary.Models;
-using System;
-using System.Collections.Generic;
 
 namespace StudentGradebookAPI.Controllers
 {
@@ -10,101 +8,143 @@ namespace StudentGradebookAPI.Controllers
     [Route("[controller]")]
     public class CourseInstanceController : ControllerBase
     {
+        private readonly ICourseInstanceManager _CourseInstanceManager;
 
+        private readonly ILogger<CourseInstanceController> _logger;
 
-        private readonly ICourseInstanceManager _manager;
-
-        public CourseInstanceController(ICourseInstanceManager manager)
+        public CourseInstanceController(ICourseInstanceManager CourseInstanceManager, ILogger<CourseInstanceController> logger)
         {
-            _manager = manager;
+            _logger = logger;
+            _CourseInstanceManager = CourseInstanceManager;
         }
 
         [HttpGet]
-        public ActionResult<IEnumerable<CourseInstance>> Get()
+        public ActionResult<List<CourseInstance>> Get()
         {
-            return Ok(_manager.GetList());
+            try
+            {
+                _logger.LogInformation("Fetching all CourseInstances");
+
+                var CourseInstances = _CourseInstanceManager.GetAll();
+                return Ok(CourseInstances);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "An error occurred while fetching CourseInstances");
+                return StatusCode(500, "Internal server error");
+            }
         }
 
-        // Find a course instance using the ID from the URL.
         [HttpGet("{id:guid}")]
-        public ActionResult<CourseInstance> GetById(Guid id)
+        public ActionResult<ICourseInstance> GetById(Guid id)
         {
-            var instance = _manager.Get(id);
-
-            if (instance == null)
+            try
             {
-                return NotFound();
-            }
+                _logger.LogInformation("Fetching CourseInstance with ID: {id}", id);
 
-            return Ok(instance);
+                ICourseInstance CourseInstance = _CourseInstanceManager.Get(id);
+
+                if (CourseInstance == null)
+                {
+                    return NotFound("CourseInstance not found.");
+                }
+
+                return Ok(CourseInstance);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"An error occurred while fetching CourseInstance with ID: {id}");
+                return StatusCode(500, "Internal server error");
+            }
         }
 
-        // Use the submitted values to create a course instance.
+        // Creates a new CourseInstance from the request body
         [HttpPost]
-        public ActionResult<CourseInstance> Create(
-            [FromBody] CreateCourseInstanceRequest request)
+        public ActionResult<ICourseInstance> Post([FromBody] CourseInstance newCourseInstance)
         {
-            var instance = _manager.Create(
-                request.CourseID,
-                request.CourseTerm,
-                request.CourseYear);
+            try
+            {
+                _logger.LogInformation("Creating a new CourseInstance");
 
-            // Include a URL where the new instance can be retrieved.
-            return CreatedAtAction(
-                nameof(GetById),
-                new { id = instance.CourseInstanceID },
-                instance);
+                // Checks that the required info was sent
+                if (newCourseInstance.CourseID == Guid.Empty ||
+                    newCourseInstance.CourseTerm == null ||
+                    newCourseInstance.CourseYear <= 0)
+                {
+                    return BadRequest("Invalid CourseInstance data.");
+                }
+
+                // Saves the CourseInstance
+                _CourseInstanceManager.Create(newCourseInstance);
+
+                // Returns 201 Created with a link to GET the new CourseInstance
+                return CreatedAtAction(nameof(GetById), new { id = newCourseInstance.CourseInstanceId }, newCourseInstance);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "An error occurred while creating a new CourseInstance");
+                return StatusCode(500, "Internal server error");
+            }
+
         }
 
-        // Update the semester and year of an existing instance.
         [HttpPut]
-        public IActionResult Update(
-            [FromBody] UpdateCourseInstanceRequest request)
+        public IActionResult UpdateCourseInstance([FromBody] CourseInstance updatedCourseInstance)
         {
-            var instance = _manager.Get(request.CourseInstanceID);
-
-            // Make sure the instance exists before updating it.
-            if (instance == null)
+            try
             {
-                return NotFound();
+                _logger.LogInformation("Updating CourseInstance with ID: {id}", updatedCourseInstance.CourseInstanceId);
+
+                ICourseInstance CourseInstance = _CourseInstanceManager.Get(updatedCourseInstance.CourseInstanceId);
+
+                if (CourseInstance == null)
+                {
+                    return NotFound("CourseInstance not found.");
+                }
+
+                // Updates the CourseInstances information
+                CourseInstance.CourseID = updatedCourseInstance.CourseID;
+                CourseInstance.CourseTerm = updatedCourseInstance.CourseTerm;
+                CourseInstance.CourseYear = updatedCourseInstance.CourseYear;
+
+                // Saves the updated CourseInstance 
+                _CourseInstanceManager.Update(CourseInstance);
+
+                return NoContent();
             }
-
-            _manager.Update(
-                request.CourseInstanceID,
-                request.CourseTerm,
-                request.CourseYear);
-
-            return NoContent();
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"An error occurred while updating CourseInstance with ID: {updatedCourseInstance.CourseInstanceId}");
+                return StatusCode(500, "Internal server error");
+            }
         }
 
-        // Remove the instance with the matching ID.
         [HttpDelete("{id:guid}")]
-        public IActionResult Delete(Guid id)
+        public IActionResult DeleteCourseInstance(Guid id)
         {
-            bool deleted = _manager.Delete(id);
-
-            if (!deleted)
+            try
             {
-                return NotFound();
+                _logger.LogInformation("Deleting CourseInstance with ID: {id}", id);
+
+                // Finds the CourseInstance with their ID 
+                ICourseInstance CourseInstance = _CourseInstanceManager.Get(id);
+
+                // Checks if they exist 
+                if (CourseInstance == null)
+                {
+                    return NotFound("CourseInstance not found.");
+                }
+
+                // Deletes the CourseInstance 
+                _CourseInstanceManager.Delete(id);
+
+                return NoContent();
             }
-
-            return NoContent();
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"An error occurred while deleting CourseInstance with ID: {id}");
+                return StatusCode(500, "Internal server error");
+            }
         }
-    }
-
-    // Data needed to create a course instance.
-    public class CreateCourseInstanceRequest
-    {
-        public Guid CourseID { get; set; }
-        public Semester CourseTerm { get; set; }
-        public int CourseYear { get; set; }
-    }
-
-    // Data needed to update a course instance.
-    public class UpdateCourseInstanceRequest
-    {
-        public Guid CourseInstanceID { get; set; }
-        public Semester CourseTerm { get; set; }
-        public int CourseYear { get; set; }
     }
 }
