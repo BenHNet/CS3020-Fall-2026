@@ -37,6 +37,7 @@ namespace StudentGradebookAPI.Controllers
 
         // Creates a new student from the request body
         [HttpPost]
+        // [Authorize(Roles = "Admin")] this would require Role Admin to create a new student
         public ActionResult<IStudent> Post([FromBody] Student newStudent)
         {
             // Checks that the required info was sent
