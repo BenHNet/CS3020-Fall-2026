@@ -1,0 +1,169 @@
+
+.page {
+  min-height: 100vh;
+  background-color: #f8fafc;
+}
+
+/* Navigation */
+
+.navbar {
+  height: 64px;
+  background-color: #172b45;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.brand-icon {
+  background-color: #3b82f6;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.navbar nav a {
+  color: #dce6f2;
+  text-decoration: none;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+  .navbar nav a.active {
+    color: white;
+    border-bottom: 2px solid #60a5fa;
+  }
+
+/* Main content */
+
+.content {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+
+.page-heading {
+  margin-bottom: 32px;
+}
+
+  .page-heading h1 {
+    color: #172b45;
+    font-size: 28px;
+    margin: 0 0 8px;
+  }
+
+  .page-heading p {
+    color: #64748b;
+    margin: 0;
+    font-size: 14px;
+  }
+
+/* Course section */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+
+  .section-heading h2 {
+    color: #172b45;
+    font-size: 18px;
+    margin: 0;
+  }
+
+.course-count {
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* Course cards */
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.course-card {
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 20px;
+  transition: box-shadow 0.2s ease;
+}
+
+  .course-card:hover {
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+  }
+
+  .course-card h3 {
+    color: #2563eb;
+    font-size: 17px;
+    margin: 0 0 10px;
+  }
+
+  .course-card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+/* Empty state and errors */
+
+.empty-state {
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 28px;
+}
+
+  .empty-state h3 {
+    color: #172b45;
+    font-size: 16px;
+    margin: 0 0 8px;
+  }
+
+  .empty-state p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+  }
+
+.error {
+  color: #dc2626;
+}
+
+/* Smaller screens */
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 20px;
+  }
+
+  .content {
+    margin-top: 28px;
+    padding: 0 18px;
+  }
+
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+}

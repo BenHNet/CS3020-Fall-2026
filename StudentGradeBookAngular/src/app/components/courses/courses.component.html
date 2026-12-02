@@ -1,0 +1,55 @@
+
+<div class="page">
+
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-icon">G</span>
+      <span>Student Gradebook</span>
+    </div>
+
+    <nav>
+      <a routerLink="/courses" class="active">Courses</a>
+    </nav>
+  </header>
+
+  <main class="content">
+
+    <section class="page-heading">
+      <h1>Courses</h1>
+      <p>Browse and view available courses.</p>
+    </section>
+
+    <div class="section-heading">
+      <h2>Available Courses</h2>
+      <span class="course-count">
+        {{ courses.length }} courses
+      </span>
+    </div>
+
+    <p *ngIf="loading">Loading courses...</p>
+
+    <p *ngIf="errorMessage" class="error">
+      {{ errorMessage }}
+    </p>
+
+    <div *ngIf="!loading && !errorMessage">
+
+      <div *ngIf="courses.length === 0" class="empty-state">
+        <h3>No courses available</h3>
+        <p>
+          Courses will appear here when they have been
+          added to the gradebook.
+        </p>
+      </div>
+
+      <div class="course-grid">
+        <div class="course-card" *ngFor="let course of courses">
+          <h3>{{ course.title }}</h3>
+          <p>{{ course.description }}</p>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
