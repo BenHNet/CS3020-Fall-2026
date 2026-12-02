@@ -6,6 +6,13 @@
 /out-tsc
 /bazel-out
 
+# MSBuild / Visual Studio esproj leftovers
+# "obj*" also catches the literal "obj\\Debug" folder MSBuild writes
+# when a Windows path leaks onto macOS/Linux.
+obj*/
+bin/
+*.esproj.user
+
 # Node
 /node_modules
 npm-debug.log
