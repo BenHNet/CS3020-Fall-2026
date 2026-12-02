@@ -100,9 +100,9 @@ namespace StudentGradebookLibrary.Managers
                 throw new ArgumentException("CourseInstance course ID cannot be empty.", nameof(CourseInstance.CourseID));
             }
 
-            if (CourseInstance.CourseTerm == null)
+            if (!Enum.IsDefined(CourseInstance.CourseTerm))
             {
-                throw new ArgumentException("CourseInstance course term cannot be null.", nameof(CourseInstance.CourseTerm));
+                throw new ArgumentException("CourseInstance course term is invalid.", nameof(CourseInstance.CourseTerm));
             }
 
             if (CourseInstance.CourseYear <= 0)

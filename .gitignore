@@ -13,3 +13,5 @@
 /StudentGradebookAPI/StudentGradebookAPI.csproj.user
 /StudentGradeBookAngular/obj/Debug
 /StudentGradebookAPI/GradebookData/courses.json
+/StudentGradebookAPI/GradebookData/courseInstances.json
+/StudentGradebookAPI/GradebookData/studentCourseInstances.json

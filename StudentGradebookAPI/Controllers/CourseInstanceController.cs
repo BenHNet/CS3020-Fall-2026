@@ -68,7 +68,6 @@ namespace StudentGradebookAPI.Controllers
 
                 // Checks that the required info was sent
                 if (newCourseInstance.CourseID == Guid.Empty ||
-                    newCourseInstance.CourseTerm == null ||
                     newCourseInstance.CourseYear <= 0)
                 {
                     return BadRequest("Invalid CourseInstance data.");
