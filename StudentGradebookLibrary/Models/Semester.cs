@@ -2,8 +2,8 @@
 {
     public enum  Semester
     {
-        Spring,
-        Summer,
-        Fall
+        Spring = 0,
+        Summer = 1,
+        Fall = 2
     }
 }
