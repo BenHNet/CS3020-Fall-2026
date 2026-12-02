@@ -2,10 +2,11 @@
 
 namespace StudentGradebookLibrary.Models
 {
-    internal interface ICourse
+    public interface ICourse
     {
         string CourseName { get; set; }
-        Guid  CourseID { get; set; }
+
+        Guid  CourseId { get; set; }
 
         string Description { get; set; }
         

@@ -7,7 +7,7 @@ namespace StudentGradebookLibrary
 {
     public class GradebookManager
     {
-        private List<Student> Students = new List<Student>();
+        private List<IStudent> Students = new List<IStudent>();
         private readonly IRepo _repo = new JsonRepo();
         private const string FilePath = "gradebook.json";
 
