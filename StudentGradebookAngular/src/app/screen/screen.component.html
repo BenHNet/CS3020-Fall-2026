@@ -1,0 +1,12 @@
+<div class="container">
+  <h2>Course Screen</h2>
+  <p>The following courses are available for enrollment:</p>
+  <ul>
+    @for (course of courses() ?? []; track course.id) {
+      <li>{{ course.title }} — {{ course.description }}</li>
+    }
+    @empty {
+      <li>No courses available</li>
+    }
+  </ul>
+</div>
