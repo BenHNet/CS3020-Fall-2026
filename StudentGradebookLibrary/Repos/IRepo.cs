@@ -5,16 +5,16 @@ namespace StudentGradebookLibrary.Repos
 {
     public interface IRepo
     {
-        void SaveStudents(List<Student> students);
-        List<Student> GetStudents();
+        void SaveStudents(List<IStudent> students);
+        List<IStudent> GetStudents();
 
-        //void SaveCourses(List<Course> courses);
-        //List<Course> GetCourses();
+        void SaveCourses(List<ICourse> courses);
+        List<ICourse> GetCourses();
 
-        //void SaveCourseInstances(List<CourseInstance> courseInstances);
-        //List<CourseInstance> GetCourseInstances();
+        void SaveCourseInstances(List<ICourseInstance> courseInstances);
+        List<ICourseInstance> GetCourseInstances();
 
-        //void SaveStudentCourseInstances(List<StudentCourseInstance> studentCourseInstances);
-        //List<StudentCourseInstance> GetStudentCourseInstances();
+        void SaveStudentCourseInstances(List<IStudentCourseInstance> studentCourseInstances);
+        List<IStudentCourseInstance> GetStudentCourseInstances();
     }
 }
