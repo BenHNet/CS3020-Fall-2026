@@ -13,7 +13,7 @@ namespace StudentGradebookLibrary.Managers
         // Repo used to save and load course data
         public IRepo _repo;
 
-        public CourseManager (IRepo repo)
+        public CourseManager(IRepo repo)
         {
             // Use the provided repo and then fill the courses
             _repo = repo;
