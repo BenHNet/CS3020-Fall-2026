@@ -11,15 +11,14 @@ namespace StudentGradebookLibrary.Managers
     public class StudentCourseInstanceManager : IStudentCourseInstanceManager
     {
         private readonly List<IStudentCourseInstance> _studentCourseInstances = new();
-        
-        // Enable serialization when ready - right now IRepo is internal, while the manager classes are public.
-        // private readonly IRepo _repo;
 
-        // public StudentCourseInstanceManager(IRepo repo)
-        // {
-        //    _repo = repo;
-        // }
-        
+        //Enable serialization when ready -right now IRepo is internal, while the manager classes are public.
+         private readonly IRepo _repo;
+
+        public StudentCourseInstanceManager(IRepo repo)
+        {
+            _repo = repo;
+        }
 
         public IStudentCourseInstance Enroll(Guid studentID, Guid courseInstanceID)
         {
@@ -34,14 +33,11 @@ namespace StudentGradebookLibrary.Managers
             // Create a new student course instance
             var studentCourseInstance = new StudentCourseInstance(Guid.NewGuid(), studentID, courseInstanceID);
 
-            // If the interface does not require an ID, use the constructor without one.
-            //var studentCourseInstance = new StudentCourseInstance(studentID, courseInstanceID);
-
             _studentCourseInstances.Add(studentCourseInstance);
 
             // Serialize the data
             // Enable this when ready - right now IRepo does not serialize student course instances.
-            //_repo.Save(studentCourseInstance);
+            _repo.SaveStudentCourseInstances(_studentCourseInstances);
 
             // Return the newly created student course instance
             return studentCourseInstance;
@@ -63,7 +59,7 @@ namespace StudentGradebookLibrary.Managers
 
             // Serialize the data - right now IRepo does not serialize student course instances.
             // Enable this when ready
-            //_repo.Save(studentCourseInstance);
+            _repo.SaveStudentCourseInstances(_studentCourseInstances);
         }
 
         public void UnEnroll(Guid studentID, Guid courseInstanceID)
@@ -83,14 +79,14 @@ namespace StudentGradebookLibrary.Managers
 
             // Serialize the data - right now IRepo does not serialize student course instances.
             // Enable this when ready
-            //_repo.Save(studentCourseInstance);
+            _repo.SaveStudentCourseInstances(_studentCourseInstances);
         }
 
         public List<IStudentCourseInstance> GetEnrollmentsForCourse(Guid courseInstanceID)
         {
 
             return _studentCourseInstances.Where(
-                sci => sci.CourseInstanceID == courseInstanceID).ToList();
+                sci => sci.CourseInstanceId == courseInstanceID).ToList();
 
         }
 
@@ -98,7 +94,7 @@ namespace StudentGradebookLibrary.Managers
         {
 
             return _studentCourseInstances.Where(
-                sci => sci.StudentID == studentID).ToList();
+                sci => sci.StudentId == studentID).ToList();
 
         }
 
@@ -106,7 +102,7 @@ namespace StudentGradebookLibrary.Managers
         private IStudentCourseInstance? FindEnrollment(Guid studentID, Guid courseInstanceID)
         {
             return _studentCourseInstances.FirstOrDefault(
-                sci => sci.StudentID == studentID && sci.CourseInstanceID == courseInstanceID);
+                sci => sci.StudentId == studentID && sci.CourseInstanceId == courseInstanceID);
         }
 
 
