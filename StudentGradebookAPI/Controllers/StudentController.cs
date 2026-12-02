@@ -1,6 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Serilog.Core;
-using StudentGradebookLibrary;
 using StudentGradebookLibrary.Managers;
 using StudentGradebookLibrary.Models;
 
